@@ -4,7 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>AI SCOPE Mobile — คู่มือใช้ AI สำหรับพนักงานออฟฟิศ</title>
-<meta name="description" content="ฉบับอ่านบนมือถือ: แยก Chatbot vs AI Agent, Model vs Harness, 4 เคสตัวอย่าง และ 12 Prompt พร้อมก๊อปปี้">
+<meta name="description" content="คู่มือ AI ออฟฟิศฉบับมือถือ: แยก Chatbot vs AI Agent, Model vs Harness, 4 เคสตัวอย่าง, 3 Labs และ 12 สูตร Prompt แยก 4 แผนก พร้อมปุ่มก๊อปปี้ 1 แตะ">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23107895' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19h16M6 19V9l6-4 6 4v10M9 19v-5h6v5M12 5v4'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'none';">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nattcharoen-beep.github.io/ai-scope-office/mobile.html">
+<meta property="og:title" content="AI SCOPE Mobile — คู่มือใช้ AI สำหรับพนักงานออฟฟิศ">
+<meta property="og:description" content="อ่านบนมือถือ: แยก Chatbot vs Agent, Model vs Harness, 4 เคสตัวอย่าง และ 12 สูตร Prompt พร้อมใช้งาน">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -510,13 +516,13 @@ html.dark .prompt-copy { color: #0F172A; }
       <div class="section-col-head">
         <div class="col-label"><span class="dot-accent"></span> พจนานุกรมเทียบชื่อยอดฮิต (กดกรองดูตามประเภทได้)</div>
       </div>
-      <div class="seg-bar" id="taxFilterBar">
+      <div class="seg-bar" data-role="tax-filter">
         <button type="button" class="seg-btn active" data-tax="all">ทั้งหมด (10 รายการ)</button>
         <button type="button" class="seg-btn" data-tax="model">สมอง (Model)</button>
         <button type="button" class="seg-btn" data-tax="harness">โปรแกรมติดมือ (Harness / App)</button>
       </div>
       <details class="mob-acc"><summary class="mob-acc-sum"><span>ดูตารางเปรียบเทียบรายละเอียด</span><span class="mob-chev">▼</span></summary><div class="mob-acc-body"><div class="ed-table-wrap">
-        <table id="taxTable">
+        <table data-role="tax-table">
           <thead>
             <tr><th style="width:28%">ชื่อที่ได้ยินบ่อย</th><th style="width:20%">อยู่ชั้นไหน?</th><th style="width:52%">แปลเป็นภาษาคนออฟฟิศ</th></tr>
           </thead>
@@ -580,13 +586,13 @@ html.dark .prompt-copy { color: #0F172A; }
       <div class="section-col-head">
         <div class="col-label"><span class="dot-accent"></span> เกณฑ์เลือกใช้เครื่องมือตามงานจริง (กดกรองดูตามประเภท)</div>
       </div>
-      <div class="seg-bar" id="toolFilterBar">
+      <div class="seg-bar" data-role="tool-filter">
         <button type="button" class="seg-btn active" data-filter="all">ทั้งหมด (6 งาน)</button>
         <button type="button" class="seg-btn" data-filter="chatbot">งานไว 10 วิ ➔ Chatbot</button>
         <button type="button" class="seg-btn" data-filter="agent">ลุยไฟล์/งานซ้ำ ➔ Antigravity / Claude Code</button>
       </div>
       <details class="mob-acc"><summary class="mob-acc-sum"><span>ดูตารางเปรียบเทียบรายละเอียด</span><span class="mob-chev">▼</span></summary><div class="mob-acc-body"><div class="ed-table-wrap">
-        <table id="toolMatrixTable">
+        <table data-role="tool-table">
           <thead>
             <tr><th style="width:44%">สถานการณ์งานในออฟฟิศ</th><th style="width:24%">เครื่องมือที่คุ้มสุด</th><th style="width:32%">เหตุผล</th></tr>
           </thead>
@@ -1087,7 +1093,7 @@ html.dark .prompt-copy { color: #0F172A; }
 
       <div class="section-col-head">
         <div class="col-label"><span class="dot-terra"></span> เฉลย 3 จุดผิดพลาดที่ซ่อนไว้ (ลองรัน AI ก่อน แล้วค่อยแตะเปิดเฉลย)</div>
-        <button type="button" class="btn-outline" id="btnRevealAllLab2" style="padding:5px 12px;font-size:12.5px;">เปิด/ซ่อนเฉลยทั้งหมด</button>
+        <button type="button" class="btn-outline" data-action="reveal-lab2" style="padding:5px 12px;font-size:12.5px;">เปิด/ซ่อนเฉลยทั้งหมด</button>
       </div>
       <div class="grid-3" id="lab2FlipGrid">
         <button type="button" class="flip-card lab2-flip">
@@ -1162,7 +1168,7 @@ html.dark .prompt-copy { color: #0F172A; }
           <label class="lab-check"><input type="checkbox" class="lab-checkbox" data-lab="lab3"> Lab 3: สร้างไฟล์กฎ <code>CLAUDE.md</code> สำเร็จแล้ว</label>
           <label class="lab-check"><input type="checkbox" class="lab-checkbox" data-lab="tomorrow"> พรุ่งนี้เช้าฉันเลือก Prompt แผนกตัวเองไปลองใช้อย่างน้อย 1 งาน</label>
         </div>
-        <button type="button" class="btn-outline" id="btnResetLabs">รีเซ็ตความคืบหน้า</button>
+        <button type="button" class="btn-outline" data-action="reset-labs">รีเซ็ตความคืบหน้า</button>
       </div>
     
     </article>
@@ -1370,7 +1376,7 @@ html.dark .prompt-copy { color: #0F172A; }
     const flip = e.target.closest('.flip-card');
     if (flip) { flip.classList.toggle('flipped'); return; }
 
-    const rev = e.target.closest('#btnRevealAllLab2');
+    const rev = e.target.closest('[data-action="reveal-lab2"]');
     if (rev) {
       const cards = Array.from(document.querySelectorAll('.lab2-flip'));
       const openAll = cards.some(c => !c.classList.contains('flipped'));
@@ -1378,21 +1384,28 @@ html.dark .prompt-copy { color: #0F172A; }
       return;
     }
 
-    const filterBtn = e.target.closest('#toolFilterBar .seg-btn');
+    const od = e.target.closest('[data-open-dept]');
+    if (od) {
+      filterMobDept(od.dataset.openDept);
+      setTab('prompts');
+      return;
+    }
+
+    const filterBtn = e.target.closest('[data-role="tool-filter"] .seg-btn');
     if (filterBtn) {
       const f = filterBtn.dataset.filter;
-      document.querySelectorAll('#toolFilterBar .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
-      document.querySelectorAll('#toolMatrixTable tbody tr').forEach(tr => {
+      document.querySelectorAll('[data-role="tool-filter"] .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+      document.querySelectorAll('[data-role="tool-table"] tbody tr').forEach(tr => {
         tr.style.display = (f === 'all' || tr.dataset.tool === f) ? '' : 'none';
       });
       return;
     }
 
-    const taxBtn = e.target.closest('#taxFilterBar .seg-btn');
+    const taxBtn = e.target.closest('[data-role="tax-filter"] .seg-btn');
     if (taxBtn) {
       const f = taxBtn.dataset.tax;
-      document.querySelectorAll('#taxFilterBar .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.tax === f));
-      document.querySelectorAll('#taxTable tbody tr').forEach(tr => {
+      document.querySelectorAll('[data-role="tax-filter"] .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.tax === f));
+      document.querySelectorAll('[data-role="tax-table"] tbody tr').forEach(tr => {
         tr.style.display = (f === 'all' || tr.dataset.tax === f) ? '' : 'none';
       });
       return;
@@ -1420,21 +1433,21 @@ html.dark .prompt-copy { color: #0F172A; }
       return;
     }
 
-    if (e.target.closest('#btnResetLabs')) {
+    if (e.target.closest('[data-action="reset-labs"]')) {
       document.querySelectorAll('.lab-checkbox').forEach(cb => cb.checked = false);
       saveLabs(); showToast('รีเซ็ต Lab แล้ว');
     }
   });
 
   // Dept filter on Prompts tab
-  document.querySelectorAll('#mobDeptBar .seg-btn').forEach(b => {
-    b.addEventListener('click', () => {
-      const d = b.dataset.dept;
-      document.querySelectorAll('#mobDeptBar .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.dept === d));
-      document.querySelectorAll('#mobPlaybookList .pb-item').forEach(it => {
-        it.style.display = (d === 'all' || it.dataset.dept === d) ? 'block' : 'none';
-      });
+  function filterMobDept(d) {
+    document.querySelectorAll('#mobDeptBar .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.dept === d));
+    document.querySelectorAll('#mobPlaybookList .pb-item').forEach(it => {
+      it.style.display = (d === 'all' || it.dataset.dept === d) ? 'block' : 'none';
     });
+  }
+  document.querySelectorAll('#mobDeptBar .seg-btn').forEach(b => {
+    b.addEventListener('click', () => filterMobDept(b.dataset.dept));
   });
 
   // Glossary render + filter
@@ -1469,9 +1482,13 @@ html.dark .prompt-copy { color: #0F172A; }
     if (e.target.classList && e.target.classList.contains('lab-checkbox')) saveLabs();
   });
 
-  // Bookmarks
+  // Bookmarks (Strict allowlist 1..13 + Safe DOM rendering, zero innerHTML sink)
+  const BM_VALID = /^(?:[1-9]|1[0-3])$/;
   let bookmarks = [];
-  try { bookmarks = JSON.parse(localStorage.getItem(BM_KEY) || '[]'); } catch (_) {}
+  try {
+    const raw = JSON.parse(localStorage.getItem(BM_KEY) || '[]');
+    if (Array.isArray(raw)) bookmarks = raw.filter(x => typeof x === 'string' && BM_VALID.test(x));
+  } catch (_) {}
   function syncBookmarks() {
     document.getElementById('mobBmCount').textContent = String(bookmarks.length);
     document.querySelectorAll('.bm-btn').forEach(b => {
@@ -1485,6 +1502,7 @@ html.dark .prompt-copy { color: #0F172A; }
   document.querySelectorAll('.bm-btn').forEach(b => {
     b.addEventListener('click', () => {
       const id = b.dataset.bm;
+      if (!BM_VALID.test(id)) return;
       if (bookmarks.includes(id)) bookmarks = bookmarks.filter(x => x !== id);
       else bookmarks.push(id);
       syncBookmarks();
@@ -1495,13 +1513,23 @@ html.dark .prompt-copy { color: #0F172A; }
   const bmBg = document.getElementById('mobBmModal');
   document.getElementById('mobBmModalBtn').addEventListener('click', () => {
     const list = document.getElementById('mobBmList');
+    list.replaceChildren();
     if (!bookmarks.length) {
-      list.innerHTML = '<div style="color:var(--muted);font-size:13.5px;">ยังไม่ได้กดบันทึกบทเรียนใด แตะ "☆ บันทึก" มุมขวาบนของบทที่ต้องการเก็บไว้อ่านซ้ำได้เลยครับ</div>';
+      const empty = document.createElement('div');
+      empty.style.cssText = 'color:var(--muted);font-size:13.5px;';
+      empty.textContent = 'ยังไม่ได้กดบันทึกบทเรียนใด แตะ "☆ บันทึก" มุมขวาบนของบทที่ต้องการเก็บไว้อ่านซ้ำได้เลยครับ';
+      list.appendChild(empty);
     } else {
-      list.innerHTML = bookmarks.map(id => {
+      bookmarks.forEach(id => {
         const h2 = document.querySelector(`#mob-ch-${id} h2`)?.textContent || ('บทที่ ' + id);
-        return `<button type="button" class="btn-o" data-jump-mob="#mob-ch-${id}" style="justify-content:flex-start;text-align:left;">★ ${h2}</button>`;
-      }).join('');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-o';
+        btn.dataset.jumpMob = `#mob-ch-${id}`;
+        btn.style.cssText = 'justify-content:flex-start;text-align:left;';
+        btn.textContent = `★ ${h2}`;
+        list.appendChild(btn);
+      });
     }
     bmBg.classList.add('open');
   });
