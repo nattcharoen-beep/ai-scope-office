@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="th" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI SCOPE — ปลดล็อกงานออฟฟิศด้วย Antigravity + Claude Code</title>
+<meta name="description" content="หลักสูตรและคู่มือ AI สำหรับพนักงานออฟฟิศทุกแผนก — แยก Chatbot vs AI Agent, Model vs Harness, 4 เคสตัวอย่าง และ Workshop 3 Labs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI SCOPE: ปลดล็อกงานออฟฟิศด้วย Antigravity + Claude Code">
+<meta property="og:description" content="หลักสูตรอบรมพนักงานออฟฟิศ พร้อมฉบับมือถือและชุดฝึก Workshop Practice Kit">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --bg: #FAFAFA;
+  --surface: #FFFFFF;
+  --surface-subtle: #F4F6F8;
+  --surface-hover: #F1F5F9;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --ink: #131516;
+  --ink-sec: #475569;
+  --muted: #64748B;
+  --accent: #107895;
+  --accent-hover: #0C5E75;
+  --accent-soft: #F0F9FB;
+  --accent-border: #BAE6FD;
+  --terra: #9A2515;
+  --terra-soft: #FEF6F5;
+  --terra-border: #F5C6BF;
+  --thesis-bg: #FFFDF5;
+  --thesis-border: #F3E4B7;
+  --emerald: #0F766E;
+  --emerald-soft: #F0FDFA;
+  --code-bg: #161B22;
+  --code-border: #30363D;
+  --code-ink: #F0F6FC;
+  --shadow-xs: 0 1px 2px rgba(19, 21, 22, 0.04);
+  --shadow-sm: 0 4px 16px rgba(19, 21, 22, 0.05);
+  --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.14);
+  --font-sans: 'Prompt', 'Leelawadee UI', 'Sarabun', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+  --nav-h: 56px;
+  --dock-h: 58px;
+  color-scheme: light;
+}
+
+html.cream {
+  --bg: #F8F4EA;
+  --surface: #FFFEFB;
+  --surface-subtle: #F2EBD9;
+  --surface-hover: #ECE3CF;
+  --border: #E4DCCB;
+  --border-strong: #D4C8B2;
+  --ink: #241E19;
+  --ink-sec: #52473B;
+  --muted: #7A6E60;
+  --accent: #234D3D;
+  --accent-hover: #1A3A2E;
+  --accent-soft: #EDF3F0;
+  --accent-border: #C4D8CE;
+  --terra: #8C3523;
+  --terra-soft: #F9EFEA;
+  --terra-border: #E2C5B8;
+  --thesis-bg: #F2EBD9;
+  --thesis-border: #DFD3BD;
+  --emerald: #234D3D;
+  --emerald-soft: #EDF3F0;
+  color-scheme: light;
+}
+
+html.dark {
+  --bg: #0F172A;
+  --surface: #1E293B;
+  --surface-subtle: #162032;
+  --surface-hover: #283548;
+  --border: #334155;
+  --border-strong: #475569;
+  --ink: #F8FAFC;
+  --ink-sec: #CBD5E1;
+  --muted: #94A3B8;
+  --accent: #38BDF8;
+  --accent-hover: #0EA5E9;
+  --accent-soft: rgba(56, 189, 248, 0.10);
+  --accent-border: rgba(56, 189, 248, 0.28);
+  --terra: #F87171;
+  --terra-soft: rgba(248, 113, 113, 0.10);
+  --terra-border: rgba(248, 113, 113, 0.28);
+  --thesis-bg: #1E293B;
+  --thesis-border: #475569;
+  --emerald: #34D399;
+  --emerald-soft: rgba(52, 211, 153, 0.10);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-bottom: calc(var(--dock-h) + 24px); }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.72;
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection { background: var(--accent); color: #fff; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* SVG line icon helpers */
+.ic {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.ic-lg { width: 20px; height: 20px; }
+
+/* ==================== TOP NAVIGATION BAR ==================== */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: var(--nav-h);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+}
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.brand-name {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+.view-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+}
+.view-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: var(--ink-sec);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+.view-tab:hover { color: var(--ink); }
+.view-tab.active {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.btn-util {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-sec);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+.btn-util:hover { border-color: var(--accent); color: var(--accent); }
+.btn-util.glossary {
+  background: var(--thesis-bg);
+  border-color: var(--thesis-border);
+  color: var(--terra);
+}
+.btn-util.glossary:hover { border-color: var(--terra); }
+.btn-util.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.lab-chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: var(--emerald-soft);
+  border: 1px solid var(--border);
+  color: var(--emerald);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ==================== VIEWS VISIBILITY ==================== */
+.app-view { display: none; }
+body[data-view="slides"] .view-slides { display: block; }
+body[data-view="handbook"] .view-handbook { display: block; }
+body[data-view="playbook"] .view-playbook { display: block; }
+body[data-view="labs"] .view-labs { display: block; }
+
+/* ==================== PRESENTATION STAGE (OPEN GALLERY CANVAS) ==================== */
+.slide-stage {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 36px 92px calc(var(--dock-h) + 52px) 40px;
+  min-height: calc(100vh - var(--nav-h) - var(--dock-h));
+}
+.slide-item { display: none; animation: slideFade 0.22s ease-out; }
+.slide-item.active { display: block; }
+@keyframes slideFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cover Slide Editorial Typography */
+.cover-wrap {
+  padding: 44px 0 28px;
+  max-width: 900px;
+}
+.cover-kicker-line {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+}
+.cover-title {
+  margin: 0 0 12px;
+  font-size: clamp(2.15rem, 3.8vw, 3.35rem);
+  font-weight: 300;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.cover-title strong { font-weight: 600; }
+.cover-subtitle {
+  margin: 0 0 22px;
+  font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--accent);
+}
+.accent-rule {
+  width: 52px;
+  height: 2px;
+  background: var(--accent);
+  margin: 0 0 22px;
+}
+.cover-abstract {
+  margin: 0 0 26px;
+  font-size: 16px;
+  color: var(--ink-sec);
+  max-width: 68ch;
+}
+.meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.meta-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 13px;
+  font-size: 13px;
+  color: var(--ink-sec);
+  font-weight: 500;
+}
+.meta-chip.terra {
+  border-color: var(--terra-border);
+  background: var(--terra-soft);
+  color: var(--terra);
+  font-weight: 600;
+}
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 10px 20px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: var(--shadow-xs);
+}
+html.dark .btn-primary { color: #0F172A; font-weight: 600; }
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px 16px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Slide Top Header (Chronoscope Inner Slide style) */
+.slide-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+.slide-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.meta-part { color: var(--accent); font-weight: 600; }
+.meta-dot { color: var(--muted); }
+.meta-sub { color: var(--muted); }
+.meta-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 5px;
+  background: var(--terra-soft);
+  border: 1px solid var(--terra-border);
+  color: var(--terra);
+}
+.slide-h2 {
+  margin: 0 0 4px;
+  font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.28;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.slide-italic-sub {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--accent);
+}
+.slide-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Warm Thesis Callout Box (Chronoscope Exact Match) */
+.thesis-box {
+  background: var(--thesis-bg);
+  border: 1px solid var(--thesis-border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 22px;
+}
+.thesis-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--terra);
+  letter-spacing: 0.04em;
+  margin-bottom: 5px;
+}
+.thesis-quote {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* Editorial Cards & Grids (Minimal Hairlines, Zero Rainbow Clutter) */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+.ed-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  min-width: 0;
+}
+.ed-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.ed-card-head.terra { color: var(--terra); }
+.ed-card p { margin: 0; font-size: 14.5px; color: var(--ink-sec); }
+.ed-card ul, .ed-card ol { margin: 8px 0 0; padding-left: 18px; color: var(--ink-sec); font-size: 14.5px; }
+.ed-card li { margin-bottom: 5px; }
+
+/* Causal Flow Cards (Chronoscope Slide 03 exact visual pattern) */
+.flow-section-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 18px 0 10px;
+}
+.causal-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.causal-step {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 14px 16px;
+}
+.causal-step.highlight { border-color: var(--accent); }
+.causal-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+html.dark .step-num { color: #0F172A; }
+.step-num.terra { background: var(--terra); }
+html.dark .step-num.terra { color: #FFFFFF; }
+.causal-title { font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.causal-desc { font-size: 12.8px; color: var(--ink-sec); line-height: 1.5; margin: 0; }
+.causal-arrow {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* Metric Strip */
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+.metric-cell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.metric-val { font-size: 19px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+.metric-val.accent { color: var(--accent); }
+.metric-lbl { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+
+/* Myth-Buster Flip Cards (Chronoscope "จริง หรือ ลือ?" style) */
+.section-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0 10px;
+}
+.col-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.dot-accent { width: 7px; height: 7px; border-radius: 99px; background: var(--accent); display: inline-block; }
+.dot-terra { width: 7px; height: 7px; border-radius: 99px; background: var(--terra); display: inline-block; }
+.count-pill {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.count-pill.terra { border-color: var(--terra-border); background: var(--terra-soft); color: var(--terra); }
+
+.flip-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px 17px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+  text-align: left;
+  width: 100%;
+  font-family: var(--font-sans);
+}
+.flip-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.flip-card.flipped { background: var(--thesis-bg); border-color: var(--thesis-border); }
+.flip-q-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.flip-title { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.flip-sub { font-size: 13.5px; color: var(--ink-sec); font-style: italic; margin: 0 0 10px; }
+.flip-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.flip-badge {
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--thesis-bg);
+  border: 1px solid var(--thesis-border);
+  color: var(--terra);
+  font-weight: 600;
+}
+.flip-cta { color: var(--accent); font-weight: 500; }
+.flip-answer {
+  display: none;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 13.8px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.flip-card.flipped .flip-answer { display: block; }
+
+/* Tables */
+.ed-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  margin: 14px 0;
+}
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13px;
+}
+tr:last-child td { border-bottom: none; }
+.pill-sm {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+}
+.pill-accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+.pill-terra { background: var(--terra-soft); border-color: var(--terra-border); color: var(--terra); }
+
+/* Segmented Filter / Dept Tabs */
+.seg-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 14px;
+}
+.seg-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-sec);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.seg-btn:hover { border-color: var(--accent); color: var(--accent); }
+.seg-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+html.dark .seg-btn.active { color: #0F172A; font-weight: 600; }
+
+/* Code / Prompt Dark Slate Surface */
+.prompt-card {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+.prompt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 15px;
+  background: #1C2128;
+  border-bottom: 1px solid var(--code-border);
+  font-size: 12.8px;
+  color: #C9D1D9;
+  font-weight: 500;
+}
+.prompt-copy {
+  background: var(--accent);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+html.dark .prompt-copy { color: #0F172A; }
+.prompt-copy.copied { background: #10B981; color: #FFFFFF; }
+.prompt-text {
+  margin: 0;
+  padding: 15px 17px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--code-ink);
+}
+
+.inline-path {
+  font-family: var(--font-mono);
+  font-size: 12.2px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 5px;
+  color: var(--accent);
+}
+
+/* Lab Check Footer */
+.lab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 13px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.lab-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.lab-check input { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+
+/* ==================== FLOATING PRESENTER TOOLKIT & QR (RIGHT EDGE) ==================== */
+.right-rail-stack {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--dock-h) + 14px);
+  z-index: 50;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+body[data-view="slides"] .right-rail-stack { display: flex; }
+.tool-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: var(--shadow-sm);
+}
+.qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 8px 7px;
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  color: var(--ink-sec);
+  font-size: 11px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.qr-card:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.qr-card svg { display: block; border-radius: 4px; border: 1px solid var(--border); }
+.rail-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 7px 8px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-sec);
+  cursor: pointer;
+  min-width: 54px;
+}
+.rail-btn:hover { background: var(--surface-subtle); color: var(--accent); }
+.rail-btn.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 600; }
+
+/* Bottom Presentation Bar */
+.slide-dock {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: var(--dock-h);
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border);
+  padding: 0 20px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+body[data-view="slides"] .slide-dock { display: flex; }
+.dock-group { display: flex; align-items: center; gap: 8px; }
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dock-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.dock-btn.primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+html.dark .dock-btn.primary { color: #0F172A; font-weight: 600; }
+.dock-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.dock-hint { font-size: 12px; color: var(--muted); }
+.slide-progress-line {
+  position: fixed;
+  bottom: var(--dock-h);
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.2s ease;
+  z-index: 61;
+  display: none;
+}
+body[data-view="slides"] .slide-progress-line { display: block; }
+
+/* ==================== HANDBOOK / PLAYBOOK / LABS VIEWS ==================== */
+.hb-layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  gap: 32px;
+  padding: 28px 24px 80px;
+  align-items: flex-start;
+}
+.hb-toc {
+  width: 260px;
+  flex-shrink: 0;
+  position: sticky;
+  top: calc(var(--nav-h) + 20px);
+  max-height: calc(100vh - var(--nav-h) - 40px);
+  overflow-y: auto;
+  padding-right: 8px;
+}
+.hb-part-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 14px 0 5px 8px;
+}
+.hb-link {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 6px 9px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--ink-sec);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.hb-link:hover { background: var(--surface-hover); color: var(--ink); }
+.hb-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.hb-main { flex: 1; min-width: 0; max-width: 860px; }
+.hb-section {
+  padding: 28px 0 36px;
+  border-bottom: 1px solid var(--border);
+}
+.hb-section:last-child { border-bottom: none; }
+
+.subpage-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+/* ==================== PRESENTER NOTES / TIMER / MODALS ==================== */
+.notes-panel {
+  display: none;
+  position: fixed;
+  right: 122px;
+  bottom: calc(var(--dock-h) + 18px);
+  width: min(460px, calc(100vw - 32px));
+  max-height: 44vh;
+  overflow-y: auto;
+  z-index: 68;
+  background: var(--thesis-bg);
+  border: 1px solid var(--terra-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  padding: 16px 20px;
+}
+.notes-panel.open { display: block; }
+.notes-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--terra);
+}
+
+.timer-popover {
+  display: none;
+  position: fixed;
+  right: 122px;
+  bottom: calc(var(--dock-h) + 92px);
+  width: 270px;
+  z-index: 69;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  padding: 16px;
+}
+.timer-popover.open { display: block; }
+.timer-clock {
+  font-family: var(--font-mono);
+  font-size: 34px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--accent);
+  margin: 8px 0 12px;
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  width: min(860px, 100%);
+  max-height: 84vh;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-head h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.modal-body { padding: 20px 22px; overflow-y: auto; }
+
+.slide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.grid-tile {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  color: var(--ink);
+}
+.grid-tile:hover, .grid-tile.current { border-color: var(--accent); background: var(--accent-soft); }
+
+/* Laser & Spotlight */
+#laserDot {
+  display: none;
+  position: fixed;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 99px;
+  background: rgba(239, 68, 68, 0.92);
+  box-shadow: 0 0 14px 4px rgba(239, 68, 68, 0.55);
+  pointer-events: none;
+  z-index: 95;
+}
+body.laser-on #laserDot { display: block; }
+#spotlightOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 85;
+  background: radial-gradient(circle 190px at var(--mx, 50%) var(--my, 50%), transparent 0%, rgba(15, 23, 42, 0.52) 100%);
+}
+body.spotlight-on #spotlightOverlay { display: block; }
+
+.toast {
+  position: fixed;
+  bottom: 74px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 9px 18px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 98;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .slide-stage { padding: 26px 22px calc(var(--dock-h) + 32px); }
+  .right-rail-stack, .tool-rail, .hb-toc, .dock-hint { display: none !important; }
+  .causal-row { flex-direction: column; }
+  .causal-arrow { justify-content: center; transform: rotate(90deg); }
+  .grid-4, .grid-5, .metric-strip, .slide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .topnav { flex-wrap: wrap; height: auto; padding: 8px 12px; gap: 8px; }
+  .nav-left { display: contents; }
+  .brand-link { order: 1; }
+  .nav-right { order: 2; margin-left: auto; gap: 5px; }
+  .view-tabs { order: 3; width: 100%; justify-content: space-between; }
+  .view-tab { flex: 1; justify-content: center; font-size: 11.5px; padding: 5px 4px; gap: 4px; }
+  .view-tab .ic { width: 13px; height: 13px; }
+  .btn-util { padding: 5px 8px; }
+  .btn-util .hide-sm { display: none; }
+  .slide-stage { padding: 18px 14px calc(var(--dock-h) + 28px); }
+  .cover-wrap { padding: 16px 0; }
+  .grid-4, .grid-5, .metric-strip, .slide-grid { grid-template-columns: 1fr; }
+  .notes-panel { right: 12px; left: 12px; width: auto; }
+  .slide-dock { padding: 0 10px; gap: 6px; }
+  #btnFirstSlide, #btnLastSlide, .dock-btn .hide-sm { display: none; }
+  .dock-btn { padding: 6px 10px; font-size: 12.5px; }
+}
+
+@media print {
+  .topnav, .slide-dock, .tool-rail, .notes-panel, .timer-popover, .modal-backdrop, .toast, .prompt-copy { display: none !important; }
+  body { background: #FFFFFF !important; color: #131516 !important; }
+  .app-view { display: none !important; }
+  .view-handbook { display: block !important; }
+  .hb-toc { display: none !important; }
+  .hb-layout { display: block; padding: 0; }
+  .hb-section { page-break-after: always; border: none; }
+}
+
+</style>
+</head>
+<body data-view="slides">
+
+<!-- SVG Sprite Definitions (Clean 1.5px stroke monochrome icons) -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ic-logo" viewBox="0 0 24 24"><path d="M4 19h16M6 19V9l6-4 6 4v10M9 19v-5h6v5M12 5v4"/></symbol>
+  <symbol id="ic-slides" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="ic-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></symbol>
+  <symbol id="ic-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 8a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 17l-5-8V3"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="ic-glossary" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></symbol>
+  <symbol id="ic-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="ic-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="ic-notes" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></symbol>
+  <symbol id="ic-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></symbol>
+  <symbol id="ic-laser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="ic-spot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ic-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="ic-full" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+</svg>
+
+<!-- TOP NAVIGATION BAR -->
+<header class="topnav">
+  <div class="nav-left">
+    <a class="brand-link" id="brandHome" title="กลับหน้าแรก">
+      <svg class="ic ic-lg" style="color:var(--accent)"><use href="#ic-logo"/></svg>
+      <span class="brand-name">AI SCOPE</span>
+    </a>
+
+    <nav class="view-tabs" role="tablist" aria-label="เลือกมุมมองหลัก">
+      <button type="button" class="view-tab active" data-view-target="slides"><svg class="ic"><use href="#ic-slides"/></svg><span>สไลด์</span></button>
+      <button type="button" class="view-tab" data-view-target="handbook"><svg class="ic"><use href="#ic-book"/></svg><span>คู่มืออ่านยาว</span></button>
+      <button type="button" class="view-tab" data-view-target="playbook"><svg class="ic"><use href="#ic-sparkles"/></svg><span>คลัง Prompt (12)</span></button>
+      <button type="button" class="view-tab" data-view-target="labs"><svg class="ic"><use href="#ic-flask"/></svg><span>ชุดซ้อม Lab (3)</span></button>
+    </nav>
+  </div>
+
+  <div class="nav-right">
+    <button type="button" class="btn-util" id="btnOpenSearch" title="ค้นหาบทเรียนและ Prompt"><svg class="ic"><use href="#ic-search"/></svg><span class="hide-sm">ค้นหา</span></button>
+    <button type="button" class="btn-util glossary" id="btnOpenGlossary" title="อภิธานศัพท์ AI ฉบับคนไม่เคยใช้"><svg class="ic"><use href="#ic-glossary"/></svg><span class="hide-sm">อภิธานศัพท์</span></button>
+    <button type="button" class="btn-util" id="btnCycleTheme" title="สลับธีม สว่าง / ครีม / มืด (กด T)"><svg class="ic"><use href="#ic-theme"/></svg><span id="themeLabel">สว่าง</span></button>
+    <button type="button" class="btn-util" id="btnPrintDoc" title="พิมพ์หรือบันทึก PDF"><svg class="ic"><use href="#ic-print"/></svg><span class="hide-sm">พิมพ์</span></button>
+    <button type="button" class="lab-chip" id="btnLabChip" title="ไปหน้าชุดซ้อม Workshop">Lab <span id="labBadgeCount">0</span>/3</button>
+  </div>
+</header>
+
+<!-- ==================== VIEW 1: SLIDES PRESENTATION STAGE ==================== -->
+<main class="app-view view-slides">
+  <div class="slide-stage">
+
+    <!-- SLIDE 01: EDITORIAL COVER -->
+    <section class="slide-item active" data-slide-idx="0" data-slide-title="หน้าปก · AI SCOPE Workshop">
+      <div class="cover-wrap">
+        <div class="cover-kicker-line">หลักสูตรอบรมพนักงานออฟฟิศ · ฉบับลงมือทำจริง (Offline Ready)</div>
+        <h1 class="cover-title"><strong>AI SCOPE:</strong> ปลดล็อกงานออฟฟิศ<br>ด้วย Antigravity + Claude Code</h1>
+        <p class="cover-subtitle">จากคนเริ่มจากศูนย์ สู่การทำงานจริงแบบมี "AI ที่มีมือ" — ถอดบทเรียนจาก 4 เคสตัวอย่างในออฟฟิศ พร้อมชุดฝึก 3 Labs</p>
+        <div class="accent-rule"></div>
+        <p class="cover-abstract">คู่มือและสื่อการสอนสำหรับพนักงานออฟฟิศทุกแผนก (บัญชี, Admin, จัดซื้อ, ขาย/การตลาด) เข้าใจความต่างระหว่าง Chatbot กับ AI Agent สูตรสั่งงาน 5 ช่อง กฎความปลอดภัยไฟล์บริษัท และฝึกปฏิบัติจากชุดไฟล์จำลองปลอดภัย 100%</p>
+
+        <div class="meta-chips">
+          <span class="meta-chip">13 บทเรียนหลัก</span>
+          <span class="meta-chip">4 เคสตัวอย่างจริง</span>
+          <span class="meta-chip">3 Workshop Labs</span>
+          <span class="meta-chip">12 สูตร Prompt 4 แผนก</span>
+          <span class="meta-chip terra">Antigravity + Claude Code</span>
+        </div>
+
+        <div class="cta-row">
+          <button type="button" class="btn-primary" id="btnStartFull"><svg class="ic"><use href="#ic-full"/></svg> นำเสนอเต็มจอ (Presentation)</button>
+          <button type="button" class="btn-primary" id="btnNextFromCover">เริ่มบทเรียนที่ 1 →</button>
+          <button type="button" class="btn-outline" id="btnGoHandbook">เปิดคู่มืออ่านยาว ↓</button>
+          <button type="button" class="btn-outline" id="btnGoPlaybook">ดูคลัง Prompt 4 แผนก →</button>
+          <a class="btn-outline" href="mobile.html" style="text-decoration:none;">ฉบับมือถือ ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: CH 1 CHATBOT VS AI AGENT -->
+    <section class="slide-item" data-slide-idx="1" data-slide-title="01 · Chatbot vs AI Agent">
+      <div class="slide-head">
+        <div>
+          <div class="slide-meta-row">
+            <span class="meta-part">บทที่ 01 · ปรับพื้นฐานความคิด</span>
+            <span class="meta-dot">•</span>
+            <span class="meta-sub">ใช้เวลา ~10 นาที</span>
+            <span class="meta-badge">เริ่มจาก 0</span>
+          </div>
+          <h2 class="slide-h2">บทที่ 1: AI Chatbot vs AI Agent — เข้าใจใน 3 นาที</h2>
+          <p class="slide-italic-sub">ความต่างระหว่าง "ที่ปรึกษาที่ไม่มีมือ" กับ "พนักงานใหม่ที่เปิดคอมทำงานแทนเราได้"</p>
+        </div>
+        <div class="slide-head-actions">
+          <button type="button" class="btn-outline" data-jump-handbook="#hb-ch-1">อ่านแบบบทความ ↗</button>
+        </div>
+      </div>
+
+      <div class="thesis-box">
+        <div class="thesis-label">ใจความสำคัญ</div>
+        <p class="thesis-quote">"AI Chatbot เก่งเรื่องคุยตอบกลับบนหน้าเว็บ แต่เรายังต้องเป็นคนก๊อปวางจัดไฟล์เอง — ส่วน AI Agent (Antigravity / Claude Code) มีมือเปิดอ่าน 500 ไฟล์ในเครื่อง สร้าง Excel ผูกสูตร และตรวจเลขตัวเองได้"</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="ed-card">
+          <div class="ed-card-head terra"><span class="step-num terra">A</span> AI Chatbot (เช่น ChatGPT / Gemini หน้าเว็บ)</div>
+          <p><strong>เปรียบเสมือน:</strong> ที่ปรึกษาสมองดีแต่ไม่มีมือ — เราพิมพ์ถามหรืออัปโหลดทีละไฟล์ แล้วได้คำตอบเป็นตัวหนังสือ</p>
+          <ul>
+            <li>เปิดโฟลเดอร์หลายร้อยไฟล์ในเครื่องพร้อมกันไม่ได้</li>
+            <li>เขียน Excel ผูกสูตร หรือสร้างไฟล์รายงานลงโฟลเดอร์เราตรงๆ ไม่ได้</li>
+            <li>จบงานเราจึงยังต้องมานั่งจัดหน้า ก๊อปวาง และบวกเลขเช็กเอง</li>
+          </ul>
+        </div>
+        <div class="ed-card">
+          <div class="ed-card-head"><span class="step-num">B</span> AI Agent (เช่น Antigravity + Claude Code)</div>
+          <p><strong>เปรียบเสมือน:</strong> พนักงานใหม่ที่นั่งทำงานหน้าคอมแทนเรา — เราแค่ชี้โฟลเดอร์และสั่งงานเป็นภาษาไทย</p>
+          <ul>
+            <li>เปิดอ่าน PDF รูปบิล Excel หลายร้อยไฟล์ในโฟลเดอร์ได้รวดเดียว</li>
+            <li>สร้างไฟล์จริง: Excel หลายชีต, รายงาน Markdown, หน้าเว็บ Dashboard</li>
+            <li>สั่งให้ตรวจคำนวณซ้ำและเช็กข้อผิดพลาดเองก่อนส่งให้เราอนุมัติ</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-col-head">
+        <div class="col-label"><span class="dot-terra"></span> มายาคติ &amp; ความเข้าใจผิด (แตะการ์ดเพื่อดูคำตอบ)</div>
+        <span class="count-pill terra">3 เรื่องจริงในออฟฟิศ</span>
+      </div>
+      <div class="grid-3">
+        <button type="button" class="flip-card">
+          <div class="flip-q-row"><span class="flip-title">ต้องเขียนโค้ดเป็นถึงจะใช้ AI Agent ได้?</span></div>
+          <p class="flip-sub">"Antigravity กับ Claude Code เห็นหน้าตาเหมือนโปรแกรมของสาย IT..."</p>
+          <div class="flip-footer"><span class="flip-badge">จริง หรือ ลือ?</span><span class="flip-cta">แตะเพื่อตอบ</span></div>
+          <div class="flip-answer"><strong>ลือครับ!</strong> โปรแกรมเมอร์แค่เป็นคนกลุ่มแรกที่เอาไปใช้ — สำหรับงานออฟฟิศ เราพิมพ์สั่งเป็นภาษาไทยธรรมดาเหมือนสั่งงานน้องในทีม โดยแทบไม่ต้องแตะโค้ดเลย</div>
+        </button>
+        <button type="button" class="flip-card">
+          <div class="flip-q-row"><span class="flip-title">โยนไฟล์บริษัทให้ ChatGPT เว็บก็เหมือนกัน?</span></div>
+          <p class="flip-sub">"อัปโหลดไฟล์เข้าเว็บแชทเอาก็ประหยัดเวลาแล้วนี่นา..."</p>
+          <div class="flip-footer"><span class="flip-badge">จริง หรือ ลือ?</span><span class="flip-cta">แตะเพื่อตอบ</span></div>
+          <div class="flip-answer"><strong>ต่างกันมากครับ!</strong> เว็บแชทรับไฟล์ทีละน้อย แก้ไขแยกหลายโฟลเดอร์ไม่ได้ และเช็กตัวเลขซ้ำข้ามสลิปธนาคารไม่ได้แบบ AI Agent ที่จับไฟล์จริง</div>
+        </button>
+        <button type="button" class="flip-card">
+          <div class="flip-q-row"><span class="flip-title">ใช้ AI แล้วพนักงานจะโดนแย่งงานไหม?</span></div>
+          <p class="flip-sub">"ถ้า AI สรุปเอกสารไวขนาดนี้ แล้วคนจะทำอะไร..."</p>
+          <div class="flip-footer"><span class="flip-badge">จริง หรือ ลือ?</span><span class="flip-cta">แตะเพื่อตอบ</span></div>
+          <div class="flip-answer"><strong>AI ไม่ได้แทนคน แต่แทนคนที่ไม่ใช้ AI ครับ!</strong> หน้าที่คนเปลี่ยนจาก "นั่งกรอกเลขซ้ำๆ" เป็น "หัวหน้างานผู้ตรวจรับและตัดสินใจ"</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: CH 2 MODEL VS HARNESS & AI NAMING MAP -->
+    <section class="slide-item" data-slide-idx="2" data-slide-title="02 · แยกชื่อ AI: Model vs Harness">
+      <div class="slide-head">
+        <div>
+          <div class="slide-meta-row">
+            <span class="meta-part">บทที่ 02 · แผนที่แยกชื่อ AI ที่คนชอบสับสน</span>
+            <span class="meta-dot">•</span>
+            <span class="meta-sub">ใช้เวลา ~8 นาที</span>
+            <span class="meta-badge">Model vs Harness</span>
+          </div>
+          <h2 class="slide-h2">บทที่ 2: แยกให้ออก! Model vs Harness &amp; ชื่อตระกูล AI</h2>
+          <p class="slide-italic-sub">จำแค่ "สมอง (Model)" กับ "ตัวรถที่ติดมือทำงาน (Harness)" — เห็นชื่อไหนก็เข้าใจทันที</p>
+        </div>
+      </div>
+
+      <div class="thesis-box">
+        <div class="thesis-label">สูตรจำ 2 ชั้นจบทุกความสับสน</div>
+        <p class="thesis-quote">"Model = 'สมอง / เครื่องยนต์' (เช่น Flash, Pro, Neon, Argon, Sonnet, Opus) ส่วน Harness = 'ตัวรถ / โปรแกรมที่ติดมือให้สมองทำงาน' (เช่น Claude Chat, Claude Cowork, Claude Code, Gemini Tasks, Antigravity) — สมองเดียวกัน พอเปลี่ยน Harness ความสามารถก็เปลี่ยนทันที"</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="ed-card">
+          <div class="ed-card-head"><span class="step-num">1</span> Model (สมอง / เครื่องยนต์ที่คิดและอ่าน)</div>
+          <ul>
+            <li><strong>สาย Gemini (Google):</strong> <span class="inline-path">Flash / Flash-Lite</span> (เร็ว เบา ประหยัด เหมาะอ่านบิลเยอะๆ) vs <span class="inline-path">Pro</span> และรุ่นคิดลึกวิเคราะห์ระดับเรือธงอย่าง <strong><span class="inline-path">Neon</span> / <span class="inline-path">Argon</span></strong> (วางแผนเก่ง ตรวจงานซับซ้อน)</li>
+            <li><strong>สาย Claude (Anthropic):</strong> <span class="inline-path">Haiku</span> (ไว) ➔ <span class="inline-path">Sonnet</span> (สมดุล เก่งเอกสาร/เขียนงาน) ➔ <span class="inline-path">Opus</span> (คิดลึก ละเอียดสุด)</li>
+          </ul>
+        </div>
+        <div class="ed-card">
+          <div class="ed-card-head terra"><span class="step-num terra">2</span> Harness (โปรแกรม / ห้องทำงานที่ติดมือให้สมอง)</div>
+          <ul>
+            <li><strong>สาย Claude:</strong> <span class="inline-path">Claude Chat</span> (เว็บคุยถามตอบ) vs <span class="inline-path">Claude Cowork / Desktop</span> (ช่วยจัดการไฟล์เอกสารในออฟฟิศ) vs <strong><span class="inline-path">Claude Code</span></strong> (AI Agent เปิดโฟลเดอร์ แก้ไฟล์ รันคำสั่ง + จำกฎ <code>CLAUDE.md</code>)</li>
+            <li><strong>สาย Google &amp; Multi-Model:</strong> <span class="inline-path">Gemini Chat</span> (แชทเว็บ) vs <span class="inline-path">Gemini Tasks</span> (ตั้งเวลาทำงานตามรอบ) vs <strong><span class="inline-path">Antigravity</span></strong> (Harness ตัวเอกในคลาส — สลับใช้ได้ทั้ง Flash, Neon, Argon และ Claude ในโปรแกรมเดียว!)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-col-head">
+        <div class="col-label"><span class="dot-accent"></span> พจนานุกรมเทียบชื่อยอดฮิต (กดกรองดูตามประเภทได้)</div>
+      </div>
+      <div class="seg-bar" id="taxFilterBar">
+        <button type="button" class="seg-btn active" data-tax="all">ทั้งหมด (10 รายการ)</button>
+        <button type="button" class="seg-btn" data-tax="model">สมอง (Model)</button>
+        <button type="button" class="seg-btn" data-tax="harness">โปรแกรมติดมือ (Harness / App)</button>
+      </div>
+      <div class="ed-table-wrap">
+        <table id="taxTable">
+          <thead>
+            <tr><th style="width:28%">ชื่อที่ได้ยินบ่อย</th><th style="width:20%">อยู่ชั้นไหน?</th><th style="width:52%">แปลเป็นภาษาคนออฟฟิศ</th></tr>
+          </thead>
+          <tbody>
+            <tr data-tax="model"><td><strong>Model (โมเดล)</strong></td><td><span class="pill-sm pill-accent">Model (สมอง)</span></td><td>ตัวสมอง AI ล้วนๆ คิด วิเคราะห์ อ่านรูป/ข้อความได้ แต่ยังไม่มีมือจับไฟล์ในเครื่องเอง</td></tr>
+            <tr data-tax="harness"><td><strong>Harness (ฮาร์เนส)</strong></td><td><span class="pill-sm pill-terra">Harness (ตัวรถ)</span></td><td>ตัวโปรแกรมรอบนอกที่ใส่สิทธิ์ให้สมอง เช่น เปิดโฟลเดอร์ แก้ไฟล์ สร้าง Excel รันสคริปต์</td></tr>
+            <tr data-tax="harness"><td><strong>Antigravity</strong></td><td><span class="pill-sm pill-terra">Agent Harness</span></td><td>โปรแกรมทำงานตัวเอกในคลาสนี้ ติดมือครบ + เลือกสลับสมองได้ (Flash / Neon / Argon / Claude)</td></tr>
+            <tr data-tax="harness"><td><strong>Claude Code</strong></td><td><span class="pill-sm pill-terra">Agent Harness</span></td><td>Harness สายลุยไฟล์เร็วของ Anthropic อ่านโฟลเดอร์ รันคำสั่ง และจำกฎทีมจาก <code>CLAUDE.md</code></td></tr>
+            <tr data-tax="harness"><td><strong>Claude Cowork / Desktop</strong></td><td><span class="pill-sm pill-terra">Desktop Harness</span></td><td>แอปฝั่งเดสก์ท็อปของ Claude สำหรับช่วยงานเอกสาร ประชุม และประสานงานไฟล์ในเครื่อง</td></tr>
+            <tr data-tax="harness"><td><strong>Claude Chat / Gemini Chat</strong></td><td><span class="pill-sm pill-terra">Chat App</span></td><td>หน้าต่างแชทบนเว็บ/มือถือ เหมาะถาม-ตอบ ร่างอีเมล แปลภาษา จบใน 10 วินาที</td></tr>
+            <tr data-tax="harness"><td><strong>Gemini Tasks</strong></td><td><span class="pill-sm pill-terra">Task Automation</span></td><td>โหมดตั้งเวลางานซ้ำให้ Gemini รันอัตโนมัติตามกำหนด (เช่น สรุปข่าวหรือเช็กงานทุกเช้า)</td></tr>
+            <tr data-tax="model"><td><strong>Flash / Flash-Lite</strong></td><td><span class="pill-sm pill-accent">Gemini Model (เร็ว)</span></td><td>สมองรุ่นความเร็วสูง ประหยัดโควต้า เหมาะงานทำตามโพย เช่น อ่านบิลทีละหลายสิบใบ</td></tr>
+            <tr data-tax="model"><td><strong>Pro / Neon / Argon</strong></td><td><span class="pill-sm pill-accent">Gemini Model (คิดลึก)</span></td><td>สมองระดับสูง/เรือธง เหมาะเป็น "เสนาธิการวางแผน" ตรวจความผิดปกติ และแก้งานซับซ้อน</td></tr>
+            <tr data-tax="model"><td><strong>Sonnet / Opus</strong></td><td><span class="pill-sm pill-accent">Claude Model</span></td><td>สมองตระกูล Claude: <strong>Sonnet</strong> (ไว-สมดุลงานทั่วไป) และ <strong>Opus</strong> (คิดวิเคราะห์ลึกขั้นสุด)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: CH 2 TOOLS (ANTIGRAVITY + CLAUDE CODE) -->
+    <section class="slide-item" data-slide-idx="3" data-slide-title="03 · เครื่องมือเป็นแค่ Tools">
+      <div class="slide-head">
+        <div>
+          <div class="slide-meta-row">
+            <span class="meta-part">บทที่ 03 · การเลือกใช้เครื่องมือ</span>
+            <span class="meta-dot">•</span>
+            <span class="meta-sub">ใช้เวลา ~10 นาที</span>
+            <span class="meta-badge">Antigravity + Claude Code</span>
+          </div>
+          <h2 class="slide-h2">บทที่ 3: เครื่องมือเป็นแค่ Tools — ใช้ทั้งคู่ให้ถูกงาน</h2>
+          <p class="slide-italic-sub">เครื่องมือเปลี่ยนชื่อทุกปี แต่หลักคิดในการสั่งงานอยู่กับเราตลอดไป</p>
+        </div>
+      </div>
+
+      <div class="thesis-box">
+        <div class="thesis-label">แนวคิดหลักของผู้สอน</div>
+        <p class="thesis-quote">"อย่ายึดติดว่าต้องใช้ยี่ห้อเดียว คอร์สนี้เน้น Antigravity เป็นตัวหลักควบคู่ Claude Code — เพราะทั้งคู่เปิดโฟลเดอร์เดียวกันในเครื่อง อ่านไฟล์เดียวกัน และใช้สูตรสั่งงานแบบเดียวกัน 100%"</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="ed-card">
+          <div class="ed-card-head"><span class="step-num">1</span> Antigravity (ตัวหลักที่เน้นในคลาส)</div>
+          <ul>
+            <li><strong>มองเห็นภาพรวมชัด:</strong> เปิดดูโฟลเดอร์ รูปบิล PDF และพรีวิวหน้าเว็บ/ตารางได้สบายตา เหมาะกับพนักงานที่ไม่ถนัดจอดำ</li>
+            <li><strong>Plan + ฝูงผู้ช่วย:</strong> กดวางแผน (Plan Mode) ก่อนลงมือ และแตกงานอ่านหลายสิบไฟล์พร้อมกันได้</li>
+          </ul>
+        </div>
+        <div class="ed-card">
+          <div class="ed-card-head"><span class="step-num">2</span> Claude Code (คู่หูเสริมความไว)</div>
+          <ul>
+            <li><strong>คล่องตัวสูงมาก:</strong> เร็วและแม่นเวลาจัดการไฟล์จำนวนมาก รันสคริปต์ตรวจเช็ก หรือปรับแก้เอกสารทีละหลายจุด</li>
+            <li><strong>จำกฎทีมจาก <code>CLAUDE.md</code>:</strong> เปิดโฟลเดอร์ปุ๊บ อ่านกติกาประจำแผนกปั๊บ — ใช้สลับกับ Antigravity บนงานเดียวกันได้ทันที</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-col-head">
+        <div class="col-label"><span class="dot-accent"></span> เกณฑ์เลือกใช้เครื่องมือตามงานจริง (กดกรองดูตามประเภท)</div>
+      </div>
+      <div class="seg-bar" id="toolFilterBar">
+        <button type="button" class="seg-btn active" data-filter="all">ทั้งหมด (6 งาน)</button>
+        <button type="button" class="seg-btn" data-filter="chatbot">งานไว 10 วิ ➔ Chatbot</button>
+        <button type="button" class="seg-btn" data-filter="agent">ลุยไฟล์/งานซ้ำ ➔ Antigravity / Claude Code</button>
+      </div>
+      <div class="ed-table-wrap">
+        <table id="toolMatrixTable">
+          <thead>
+            <tr><th style="width:44%">สถานการณ์งานในออฟฟิศ</th><th style="width:24%">เครื่องมือที่คุ้มสุด</th><th style="width:32%">เหตุผล</th></tr>
+          </thead>
+          <tbody>
+            <tr data-tool="chatbot"><td>1. แปลอีเมลลูกค้า 1 ฉบับ หรือคิดแคปชั่น 5 แบบ</td><td><span class="pill-sm pill-terra">Chatbot หน้าเว็บ</span></td><td>จบไวใน 10 วินาที ไม่ต้องอ่านไฟล์หลายชั้น</td></tr>
+            <tr data-tool="agent"><td>2. อ่านไฟล์บิล/ใบกำกับ 50–500 ไฟล์ รวมลง Excel</td><td><span class="pill-sm pill-accent">Antigravity / Claude Code</span></td><td>เปิดโฟลเดอร์อ่านรวดเดียว สร้าง Excel จริงทันที</td></tr>
+            <tr data-tool="chatbot"><td>3. ถามความหมายศัพท์หรือข้อกฎหมายสั้นๆ ระหว่างคุย</td><td><span class="pill-sm pill-terra">Chatbot หน้าเว็บ</span></td><td>ถามจากมือถือได้ทันที</td></tr>
+            <tr data-tool="agent"><td>4. เทียบใบเสนอราคา 3–10 เจ้า แล้วสรุปตารางอนุมัติ</td><td><span class="pill-sm pill-accent">Antigravity / Claude Code</span></td><td>อ่านเทียบทุกไฟล์พร้อมกัน อ้างอิงแม่นไม่ตกหล่น</td></tr>
+            <tr data-tool="agent"><td>5. คลีนรายชื่อ CSV ซ้ำซ้อน + สร้าง Dashboard กราฟ</td><td><span class="pill-sm pill-accent">Antigravity / Claude Code</span></td><td>เขียนสคริปต์ตรวจซ้ำได้ 100% ไม่นับตก</td></tr>
+            <tr data-tool="agent"><td>6. งานประจำรายสัปดาห์/รายเดือนในรูปแบบเดิม</td><td><span class="pill-sm pill-accent">Antigravity + Rules / Skill</span></td><td>สอนครั้งเดียวด้วยไฟล์กฎ รอบหน้าสั่งสั้นๆ ได้เลย</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: CH 3 SAFETY & HUMAN AS A JUDGE -->
+    <section class="slide-item" data-slide-idx="4" data-slide-title="04 · กฎความปลอดภัย &amp; Human-as-a-Judge">
+      <div class="slide-head">
+        <div>
+          <div class="slide-meta-row">
+            <span class="meta-part">บทที่ 04 · กฎเหล็กความปลอดภัย</span>
+            <span class="meta-dot">•</span>
+            <span class="meta-sub">ใช้เวลา ~10 นาที</span>
+            <span class="meta-badge">ห้ามพลาด</span>
+          </div>
+          <h2 class="slide-h2">บทที่ 4: กฎเหล็กออฟฟิศ 4 ข้อ &amp; Human-as-a-Judge</h2>
+          <p class="slide-italic-sub">สั่ง AI ทำงานแทนอย่างมั่นใจ โดยไม่เสี่ยงไฟล์บริษัทพัง ข้อมูลรั่ว หรือตัวเลขมั่ว</p>
+        </div>
+      </div>
+
+      <div class="thesis-box">
+        <div class="thesis-label">หลักการผู้พิพากษาปลายทาง (Human-as-a-Judge)</div>
+        <p class="thesis-quote">"เราไม่ต้องมานั่งกรอกหรือคลิกทุกขั้นแข่งกับ AI แต่เราเป็นหัวหน้างานที่ตั้งกติกาให้ AI ไปทำและตรวจเช็กตัวเองมาก่อน จากนั้นเราตรวจรับหลักฐานปลายทางก่อนใช้งานจริง"</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="ed-card">
+          <div class="ed-card-head"><span class="step-num">01</span> แยกโฟลเดอร์ Input (ห้ามแก้) vs Output (<span class="inline-path">_v1</span>)</div>
+          <p>ไฟล์ต้นฉบับทั้งหมด (ใบเสร็จ, สัญญา, Excel ลูกค้า) คือ <strong>Read-Only 100%</strong> สั่ง AI ให้สร้างผลลัพธ์ลงโฟลเดอร์ใหม่และรันเลขเวอร์ชัน <span class="inline-path">_v1</span>, <span class="inline-path">_v2</span> เสมอ เพื่อไม่ทับงานเดิม</p>
+        </div>
+        <div class="ed-card">
+          <div class="ed-card-head terra"><span class="step-num terra">02</span> ห้ามพิมพ์รหัสผ่าน / API Key / ความลับลงแชท</div>
+          <p>ห้ามวางรหัสผ่านธนาคารหรือคีย์เชื่อมต่อระบบในช่องแชทโดยตรง งานระบบต้องเก็บคีย์ไว้ในไฟล์ <span class="inline-path">.env</span> แยกต่างหากเสมอ</p>
+        </div>
+        <div class="ed-card">
+          <div class="ed-card-head terra"><span class="step-num terra">03</span> Zero-Hallucination (ไม่ชัวร์ห้ามเดา ให้ถาม!)</div>
+          <p>กำชับในคำสั่งทุกครั้ง: <em>"ถ้าอ่านลายมือไม่ออก ตัวเลขไม่ชัด หรือไม่มีข้อมูลในไฟล์ ห้ามเดา ห้ามแต่งเติม ให้ปักธงถามคนก่อน"</em></p>
+        </div>
+        <div class="ed-card">
+          <div class="ed-card-head"><span class="step-num">04</span> ตรวจรับด้วยหลักฐาน (Verify Before Use)</div>
+          <p>ให้ AI แนบแหล่งอ้างอิงชื่อไฟล์ + เช็กยอดรวมทางคณิตศาสตร์ให้ตรงก่อนเสมอ เราจะได้ตรวจสอบจุดสำคัญได้ภายใน 1–2 นาที</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: CH 4 CASE 1 MONTHLY ACCOUNTING PIPELINE -->
+    <section class="slide-item" data-slide-idx="5" data-slide-title="05 · เคสตัวอย่าง 1: ตรวจบิล &amp; ปิดบัญชี">
+      <div class="slide-head">
+        <div>
+          <div class="slide-meta-row">
+            <span class="meta-part">บทที่ 05 · เคสตัวอย่าง #1</span>
+            <span class="meta-dot">•</span>
+            <span class="meta-sub">สายบัญชี &amp; ตรวจเอกสารจำนวนมาก</span>
+            <span class="meta-badge">ผลต่าง 0.00 บาท</span>
+          </div>
+          <h2 class="slide-h2">เคสตัวอย่าง #1: ระบบตรวจเอกสาร &amp; ปิดบัญชีรายเดือน</h2>
+          <p class="slide-italic-sub">เปลี่ยนกองใบสำคัญจ่ายหลายร้อยไฟล์ (PDF + รูปถ่าย + บันทึกจดมือ) เป็นชุดปิดงบและภาษีอัตโนมัติ</p>
+        </div>
+      </div>
+
+      <div class="metric-strip">
+        <div class="metric-cell"><div class="metric-val">หลายร้อยไฟล์ / เดือน</div><div class="metric-lbl">บิล ใบกำกับ PDF และรูปถ่าย</div></div>
+        <div class="metric-cell"><div class="metric-val">+ บันทึกจดมือ</div><div class="metric-lbl">รายการเบิกจ่ายนอกแฟ้มประจำเดือน</div></div>
+        <div class="metric-cell"><div class="metric-val accent">ผลต่าง 0.00 บาท</div><div class="metric-lbl">กระทบยอดสลิปธนาคารตรงทุกสตางค์</div></div>
+        <div class="metric-cell"><div class="metric-val">Excel หลายชีต + 5 แท็บ</div><div class="metric-lbl">ผูกสูตรจริง + Dashboard Offline</div></div>
+      </div>
+
+      <div class="flow-section-label">กระบวนการทำงาน 6 ขั้น (CAUSAL WORKFLOW PIPELINE)</div>
+      <div class="causal-row">
+        <div class="causal-step">
+          <div class="causal-top"><span class="step-num">1</span><span class="causal-title">สแกนนำเข้า</span></div>
+          <p class="causal-desc">จัดเรียงไฟล์ทุกโฟลเดอร์ใบสำคัญจ่าย + แกะข้อมูลจาก PDF และสลิปโอน</p>
+        </div>
+        <div class="causal-arrow">→</div>
+        <div class="causal-step">
+          <div class="causal-top"><span class="step-num">2</span><span class="causal-title">อ่านเป็นชุดๆ</span></div>
+          <p class="causal-desc">แยกงานให้ผู้ช่วย AI ช่วยอ่านรูปบิลและลายมือพร้อมกันแบบไม่แก้ต้นฉบับ</p>
+        </div>
+        <div class="causal-arrow">→</div>
+        <div class="causal-step highlight">
+          <div class="causal-top"><span class="step-num terra">3</span><span class="causal-title">ตรวจเลข &amp; ถามคน</span></div>
+          <p class="causal-desc">ตรวจเลขผู้เสียภาษี 13 หลัก (Mod-11) เทียบสลิปจริง ถ้าไม่ชัวร์หยุดถามผู้ตรวจทานทันที</p>
+        </div>
+        <div class="causal-arrow">→</div>
+        <div class="causal-step">
+          <div class="causal-top"><span class="step-num">4</span><span class="causal-title">แยกแบบภาษี</span></div>
+          <p class="causal-desc">แยก ภ.พ.30 (ซื้อ/ต้องห้าม) + ภ.ง.ด.3 / ภ.ง.ด.53 + กันยื่นซ้ำ e-WHT</p>
+        </div>
+        <div class="causal-arrow">→</div>
+        <div class="causal-step">
+          <div class="causal-top"><span class="step-num">5</span><span class="causal-title">สร้าง 4 ชุดงาน</span></div>
+          <p class="causal-desc">Excel ผูกสูตรหลายชีต, Master CSV, รายงานสรุปภาษี และ Dashboard 5 แท็บ</p>
+        </div>
+        <div class="causal-arrow">→</div>
+        <div class="causal-step highlight">
+          <div class="causal-top"><span class="step-num">6</span><span class="causal-title">QA ก่อนส่ง</span></div>
+          <p class="causal-desc">สคริปต์ตรวจผลต่าง 0.00 บาท และเปิดเช็กหน้า Dashboard จริง</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="ed-card">
+          <div class="ed-card-head">จุดที่ช่วยป้องกันความผิดพลาดหน้างาน</div>
+          <ul>
+            <li>แยกภาษีซื้อเคลมได้งวดนี้ / ข้ามงวดเดือนหน้า / ภาษีซื้อต้องห้าม (ชื่อบุคคล-ค่ารับรอง)</li>
+            <li>เช็กเลขประจำตัวผู้เสียภาษี 13 หลักตามสูตรกรมสรรพากร ไม่ให้ยื่น 50 ทวิผิด</li>
+          </ul>
+        </div>
+        <div class="ed-card">
+          <div class="ed-card-head">แผนกอื่นประยุกต์ใช้แนวทางนี้ได้อย่างไร?</div>
+          <ul>
+            <li><strong>HR / Admin:</strong> โยนเอกสารเบิกสวัสดิการหรือใบสมัคร 100 ชุด ➔ รวมลง Excel อัตโนมัติ</li>
+            <li><strong>จัดซื้อ:</strong> โยนใบเสนอราคาและใบส่งของทั้งเดือน ➔ เทียบยอดวางบิลไม่ให้จ่ายซ้ำ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: CH 5 CASE 2 LINE BOT & CONTRACT WATCHDOG -->
+    <section class="slide-item" data-slide-idx="6" data-slide-title="06 · เคสตัวอย่าง 2: บอท LINE &amp; เตือนสัญญา">
+      <div class="slide-head">
+        <div>
+          <div class="slide-meta-row">
+            <span class="meta-part">บทที่ 06 · เคสตัวอย่าง #2</span>
+            <span class="meta-dot">•</span>
+            <span class="meta-sub">สายปฏิบัติการ &amp; แจ้งเตือนอัตโนมัติ</span>
+            <span class="meta-badge">เตือน 07:00 น.</span>
+          </div>
+          <h2 class="slide-h2">เคสตัวอย่าง #2: บอท LINE ถาม Excel &amp; ระบบเตือนสัญญา</h2>
+          <p class="slide-italic-sub">สั่ง AI Agent สร้างเครื่องมือเชื่อมต่อกับ LINE เพื่อคนหน้างานและผู้บริหาร</p>
+        </div>
+      </div>
+
+      <div class="thesis-box">
+        <div class="thesis-label">เปลี่ยนงานรอคนเปิดคอม เป็นระบบตอบและเตือนผ่านมือถือ</div>
+        <p class="thesis-quote">"ระบบทั้งสองตัวนี้สร้างขึ้นด้วย AI Agent จากโจทย์หน้างานจริง — คนทำงานไม่จำเป็นต้องเปิดคอมพิวเตอร์ในออฟฟิศตลอดเวลา ก็เช็กตัวเลขจาก Excel และรู้ความเสี่ยงสัญญาก่อนใครได้ทุกเช้า"</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="ed-card">
+          <div class="ed-card-head"><span class="step-num">1</span> บอท LINE ถามข้อมูลจากตาราง Excel</div>
+          <div class="causal-row" style="margin:12px 0;">
+            <div class="causal-step"><div class="causal-title">ตาราง Excel หลายงาน</div><p class="causal-desc">ข้อมูลงาน/ต้นทุน</p></div>
+            <div class="causal-arrow">→</div>
+            <div class="causal-step"><div class="causal-title">ระบบบอทค้นหา</div><p class="causal-desc">ดึงแถวที่ตรงคำถาม</p></div>
+            <div class="causal-arrow">→</div>
+            <div class="causal-step highlight"><div class="causal-title">ตอบใน LINE</div><p class="causal-desc">ทันทีจากหน้างาน</p></div>
+          </div>
+          <p>แก้ปัญหาเวลาออกไปดูไซต์งานแล้วอยากรู้ข้อมูลใน Excel — ไม่ต้องโทรเข้าออฟฟิศรบกวนทีมเปิดคอมหาให้</p>
+        </div>
+
+        <div class="ed-card">
+          <div class="ed-card-head terra"><span class="step-num terra">2</span> ระบบแจ้งเตือนวันหมดสัญญาอัตโนมัติ</div>
+          <div class="causal-row" style="margin:12px 0;">
+            <div class="causal-step"><div class="causal-title">วันสัญญา &amp; งวด</div><p class="causal-desc">รวมวันขยายเวลา</p></div>
+            <div class="causal-arrow">→</div>
+            <div class="causal-step"><div class="causal-title">ตั้งปลุก 07:00 น.</div><p class="causal-desc">คำนวณความเร่งด่วน</p></div>
+            <div class="causal-arrow">→</div>
+            <div class="causal-step highlight"><div class="causal-title">สรุปเข้า LINE</div><p class="causal-desc">แยก 4 ระดับสี</p></div>
+          </div>
+          <p>เตือนอัตโนมัติ: เลยกำหนด / เหลือ ≤ 7 วัน (วิกฤต), 8–14 วัน, 15–30 วัน และตรวจจับงวดงานที่ส่งมอบแล้วแต่รอกรรมการตรวจรับ ≥ 5 วัน ป้องกันค่าปรับรายวันและเบิกจ่ายล่าช้า</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: CH 6 CASE 3 WEB / PROFILE / DASHBOARD -->
+    <section class="slide-item" data-slide-idx="7" data-slide-title="07 · เคสตัวอย่าง 3: เว็บหลายภาษา &amp; แดชบอร์ด">
+      <div class="slide-head">
+        <div>
+          <div class="slide-meta-row">
+            <span class="meta-part">บทที่ 07 · เคสตัวอย่าง #3</span>
+            <span class="meta-dot">•</span>
+            <span class="meta-sub">สายเว็บ พรีเซนต์ &amp; แดชบอร์ดผู้บริหาร</span>
+            <span class="meta-badge">จาก PDF ➔ เว็บจริง</span>
+          </div>
+          <h2 class="slide-h2">เคสตัวอย่าง #3: เว็บไซต์หลายภาษา, พรีเซนต์ &amp; แดชบอร์ด</h2>
+          <p class="slide-italic-sub">เปลี่ยนเอกสาร PDF เดิมๆ ให้เป็นหน้าเว็บ พรีเซนต์โต้ตอบได้ และชุดส่งต่อทีม IT</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="ed-card">
+          <div class="ed-card-head"><span class="step-num">1</span> Company Profile PDF ➔ เว็บหลายภาษา</div>
+          <p>ส่งไฟล์ PDF แนะนำบริษัทให้ Antigravity ถอดเนื้อหาสินค้าและบริการ มาสร้างเป็นเว็บไซต์จริง 2 ภาษา (EN/CN) พร้อมจัดทำเอกสารส่งมอบ (Handoff Kit) ให้ทีม IT อัปขึ้นระบบได้ทันที</p>
+        </div>
+        <div class="ed-card">
+          <div class="ed-card-head"><span class="step-num">2</span> เว็บไซต์องค์กรยุคใหม่ (SEO + AI Search)</div>
+          <p>สร้างเว็บไซต์บริษัทพร้อมไฟล์ <span class="inline-path">llms.txt</span> และโครงสร้างคำถาม-ตอบ เพื่อรองรับทั้ง Google และยุค AI Search รวมถึงเวอร์ชันสำรองที่เปิดแบบ Offline ได้</p>
+        </div>
+        <div class="ed-card">
+          <div class="ed-card-head"><span class="step-num">3</span> Project Tracker &amp; Pitch Deck HTML</div>
+          <p>เปลี่ยนตารางและแผนธุรกิจยาวๆ ให้กลายเป็นหน้าเว็บ Dashboard ติดตามความคืบหน้าโครงการ (<strong>Project Tracker</strong>) และหน้าพรีเซนต์ Pitch Deck แบบไฟล์ที่ทุกคนกำลังเปิดดูอยู่นี้</p>
+        </div>
+        <div class="ed-card">
+          <div class="ed-card-head"><span class="step-num">4</span> นามบัตรดิจิทัล NFC + QR Code</div>
+          <p>ปั้นต้นแบบหน้านามบัตรดิจิทัลที่แตะมือถือแล้วเปิดโปรไฟล์บริษัท กดบันทึกเบอร์ติดต่อ หรือขอนัดคุยงานได้ในหน้าเดียว</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: CH 7 CASE 4 SECOND BRAIN -->
+    <section class="slide-item" data-slide-idx="8" data-slide-title="08 · เคสตัวอย่าง 4: คลังสมององค์กร Second Brain">
+      <div class="slide-head">
+        <div>
+          <div class="slide-meta-row">
+            <span class="meta-part">บทที่ 08 · เคสตัวอย่าง #4</span>
+            <span class="meta-dot">•</span>
+            <span class="meta-sub">การจัดการความรู้องค์กร</span>
+            <span class="meta-badge">คลังความรู้กลาง</span>
+          </div>
+          <h2 class="slide-h2">เคสตัวอย่าง #4: Second Brain — แก้ปัญหาความรู้ติดตัวคน</h2>
+          <p class="slide-italic-sub">รวมขั้นตอน สเปกสินค้า และวิธีแก้ปัญหาหน้างานไว้ที่เดียว ให้ AI ค้นมาตอบแทนการไล่ถามรุ่นพี่</p>
+        </div>
+      </div>
+
+      <div class="flow-section-label">กลไกสมองที่สองขององค์กร</div>
+      <div class="causal-row">
+        <div class="causal-step">
+          <div class="causal-top"><span class="step-num">1</span><span class="causal-title">คลังความรู้องค์กร (.md)</span></div>
+          <p class="causal-desc">รวบรวมความรู้หน้างาน สเปกสินค้า สูตรคำนวณ ข้อมูลคู่ค้า และแนวทางระบบ AI เป็นไฟล์ข้อความเบาๆ</p>
+        </div>
+        <div class="causal-arrow">→</div>
+        <div class="causal-step highlight">
+          <div class="causal-top"><span class="step-num">2</span><span class="causal-title">สารบัญ index.md + ค้นหาไว</span></div>
+          <p class="causal-desc">ตั้งกติกาให้ AI วิ่งไปอ่านคลังนี้ก่อนตอบทุกครั้ง ไม่ต้องคอยบอกตำแหน่งโฟลเดอร์ซ้ำ</p>
+        </div>
+        <div class="causal-arrow">→</div>
+        <div class="causal-step">
+          <div class="causal-top"><span class="step-num">3</span><span class="causal-title">งอกความรู้ใหม่อัตโนมัติ</span></div>
+          <p class="causal-desc">พอแก้ปัญหาหน้างานใหม่ได้ AI สรุปเก็บเพิ่มเข้าคลัง ทำให้ความรู้ไม่หายไปตามคน</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="ed-card">
+          <div class="ed-card-head">พนักงานใหม่เรียนรู้ไวขึ้น</div>
+          <p>เปิดถามข้อมูลเก่าหรือขั้นตอนทำงานจริงจากไฟล์คลังกลางได้ทันที ไม่ต้องรอถามคนเก่าทีละจุด</p>
+        </div>
+        <div class="ed-card">
+          <div class="ed-card-head">ลดความเสี่ยงความรู้หาย</div>
+          <p>ขั้นตอนแก้ปัญหาเฉพาะทางถูกจดเป็น SOP กลางของแผนก แทนที่จะจมอยู่ในแชท LINE เก่าๆ</p>
+        </div>
+        <div class="ed-card">
+          <div class="ed-card-head">เริ่มต้นได้ภายใน 1 บ่าย</div>
+          <p>แค่รวบรวมไฟล์คู่มือและอีเมลตัวอย่างเดิมๆ ของแผนก ให้ Antigravity จัดหมวดและสร้างสารบัญให้</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: CH 8 R-I-O-R-V PROMPT FORMULA -->
+    <section class="slide-item" data-slide-idx="9" data-slide-title="09 · สูตรสั่งงาน 5 ช่อง &amp; คำสั่งพัง vs ปัง">
+      <div class="slide-head">
+        <div>
+          <div class="slide-meta-row">
+            <span class="meta-part">บทที่ 09 · วิธีสั่งงานระดับโปร</span>
+            <span class="meta-dot">•</span>
+            <span class="meta-sub">ใช้เวลา ~10 นาที</span>
+            <span class="meta-badge">R-I-O-R-V</span>
+          </div>
+          <h2 class="slide-h2">บทที่ 9: สูตรสั่งงาน 5 ช่อง &amp; คำสั่งพัง vs คำสั่งปัง</h2>
+          <p class="slide-italic-sub">สั่งให้ชัดแบบหัวหน้างานมืออาชีพ แล้ว AI Agent จะส่งมอบไฟล์ที่พร้อมใช้งานจริง</p>
+        </div>
+      </div>
+
+      <div class="grid-5">
+        <div class="ed-card"><div class="ed-card-head"><span class="step-num">1</span> Role</div><p>ให้ AI สวมบทเป็นผู้ช่วยงานด้านใด (เช่น ผู้ตรวจบัญชี, เลขา)</p></div>
+        <div class="ed-card"><div class="ed-card-head"><span class="step-num">2</span> Input</div><p>ให้อ่านโฟลเดอร์ไหน พร้อมย้ำ <strong>Read-Only ห้ามแก้ต้นฉบับ</strong></p></div>
+        <div class="ed-card"><div class="ed-card-head"><span class="step-num">3</span> Output</div><p>ต้องการไฟล์อะไร เก็บที่โฟลเดอร์ใหม่พร้อมเลขเวอร์ชัน <span class="inline-path">_v1</span></p></div>
+        <div class="ed-card"><div class="ed-card-head terra"><span class="step-num terra">4</span> Rules</div><p>กติกาและข้อห้าม: ไม่ชัวร์ห้ามเดา ให้ทำเครื่องหมายถามคน</p></div>
+        <div class="ed-card"><div class="ed-card-head terra"><span class="step-num terra">5</span> Verify</div><p>สั่งให้ตรวจเลข บวกเช็ก หรือตรวจจำนวนแถวก่อนส่งมอบ</p></div>
+      </div>
+
+      <div class="ed-table-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:16%">งานออฟฟิศ</th><th style="width:34%">คำสั่งพัง (มักได้งานมั่ว / เสี่ยงไฟล์พัง)</th><th style="width:50%">คำสั่งปัง (ครบสูตร 5 ช่อง — ได้ไฟล์พร้อมตรวจ)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ตรวจบิลบัญชี</strong></td>
+              <td><em>"เช็กบิลในโฟลเดอร์นี้แล้วสรุปให้หน่อย"</em><br><small>ไม่ระบุ Output เสี่ยงแก้ไฟล์เดิม และถ้าลายมือไม่ชัด AI อาจเดาตัวเลข</small></td>
+              <td>"สวมบทผู้ช่วยตรวจบัญชี อ่านไฟล์ใน <code>Lab2/</code> แบบ <strong>Read-Only</strong> สร้างรายงานที่ <code>Output_v1/Audit_v1.md</code> ห้ามเดาตัวเลขที่ไม่ชัด ให้ปักธงถามคน แล้วเช็กยอดเทียบรายงานโอนเงินให้ตรง 0.00 บาทก่อนรายงาน"</td>
+            </tr>
+            <tr>
+              <td><strong>สรุปประชุม Admin</strong></td>
+              <td><em>"อ่านไฟล์ประชุมแล้วช่วยจัดการที"</em><br><small>ได้สรุปยาวเป็นพืด อ่านจบไม่รู้ว่าใครต้องทำอะไรวันไหน</small></td>
+              <td>"อ่านบันทึกประชุมทั้งหมดแบบ Read-Only แล้วสร้าง <code>Output_v1/Action_Plan_v1.md</code> แยกตาราง [งาน / ผู้รับผิดชอบ / เดดไลน์ / แหล่งอ้างอิงชื่อไฟล์] ถ้ารายการไหนไม่มีวันกำหนดให้ใส่ว่า [รอตรวจสอบ]"</td>
+            </tr>
+            <tr>
+              <td><strong>เทียบราคาจัดซื้อ</strong></td>
+              <td><em>"ร้านไหนถูกกว่า เลือกให้หน่อย"</em><br><small>AI มองแค่ยอดรวม ลืมค่าจัดส่ง เครดิตเทอม และระยะรับประกัน</small></td>
+              <td>"อ่านใบเสนอราคาทุกเจ้าแบบ Read-Only สร้างตารางเปรียบเทียบลง <code>Output_v1/Compare_v1.md</code> เทียบทั้งราคาต่อหน่วย ค่าส่ง เครดิตเทอม วันส่งมอบ และรับประกัน พร้อมสรุปข้อดี-ข้อเสียเพื่อเสนออนุมัติ"</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: CH 9 WORKFLOW & CLAUDE.MD / SKILLS -->
+    <section class="slide-item" data-slide-idx="10" data-slide-title="10 · Workflow 4 ขั้น &amp; Rules / Skills">
+      <div class="slide-head">
+        <div>
+          <div class="slide-meta-row">
+            <span class="meta-part">บทที่ 10 · ระบบทำงานซ้ำ</span>
+            <span class="meta-dot">•</span>
+            <span class="meta-sub">ใช้เวลา ~10 นาที</span>
+            <span class="meta-badge">Plan Mode + CLAUDE.md</span>
+          </div>
+          <h2 class="slide-h2">บทที่ 10: Workflow 4 ขั้น &amp; อัปเกรดด้วย CLAUDE.md / Skills</h2>
+          <p class="slide-italic-sub">ชะลอ 1 ก้าวด้วย Plan Mode เพื่อประหยัดเวลาแก้งาน และสอนกฎประจำแผนกครั้งเดียวจบ</p>
+        </div>
+      </div>
+
+      <div class="flow-section-label">วงจรการทำงาน 4 ขั้นที่ปลอดภัยและแม่นยำที่สุด</div>
+      <div class="causal-row">
+        <div class="causal-step highlight">
+          <div class="causal-top"><span class="step-num">1</span><span class="causal-title">Plan Mode (วางแผนก่อน)</span></div>
+          <p class="causal-desc">สั่ง AI สแกนไฟล์และเสนอแผนให้เราอนุมัติก่อน ยังไม่แก้หรือสร้างไฟล์จริง</p>
+        </div>
+        <div class="causal-arrow">→</div>
+        <div class="causal-step">
+          <div class="causal-top"><span class="step-num">2</span><span class="causal-title">Execute (ลงมือทำ)</span></div>
+          <p class="causal-desc">เมื่อแผนตรงใจ ค่อยสั่งลุยสร้างไฟล์ลงโฟลเดอร์ Output_v1</p>
+        </div>
+        <div class="causal-arrow">→</div>
+        <div class="causal-step">
+          <div class="causal-top"><span class="step-num">3</span><span class="causal-title">Self-Verify (ตรวจตัวเอง)</span></div>
+          <p class="causal-desc">ให้ AI เช็กยอดรวม จำนวนแถว ลิงก์ หรือเปิดหน้าเว็บเช็กข้อผิดพลาดก่อน</p>
+        </div>
+        <div class="causal-arrow">→</div>
+        <div class="causal-step highlight">
+          <div class="causal-top"><span class="step-num terra">4</span><span class="causal-title">Human-as-a-Judge</span></div>
+          <p class="causal-desc">เราตรวจเฉพาะจุดที่ AI ปักธงเตือนและเทียบกับต้นฉบับก่อนใช้จริง</p>
+        </div>
+      </div>
+
+      <div class="flow-section-label">บันไดอัปเกรด 3 ระดับ (ไม่ต้องพิมพ์คำสั่งเดิมซ้ำทุกเดือน)</div>
+      <div class="grid-3">
+        <div class="ed-card">
+          <div class="ed-card-head"><span class="step-num">1</span> Prompt (งานเฉพาะกิจ)</div>
+          <p>พิมพ์สั่งเป็นครั้งๆ ตามสูตร 5 ช่อง เหมาะกับงานที่นานๆ ทำที</p>
+        </div>
+        <div class="ed-card">
+          <div class="ed-card-head"><span class="step-num">2</span> <code>CLAUDE.md</code> / Rules (จำกฎทีม)</div>
+          <p>สร้างไฟล์กฎวางไว้ในโฟลเดอร์แผนก เช่น รูปแบบอีเมล ข้อห้ามแก้ต้นฉบับ การตรวจ VAT — เปิดงานเมื่อไร AI อ่านเองทันที</p>
+        </div>
+        <div class="ed-card">
+          <div class="ed-card-head"><span class="step-num">3</span> Skill (คู่มืองานซ้ำรายเดือน)</div>
+          <p>แพ็กขั้นตอน + สคริปต์ตรวจเลข + เทมเพลต Dashboard ไว้เป็นชุดเดียว เหมือน Pipeline บัญชี PV ที่สั่งรอบเดียวได้ครบ 4 ชุด</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: CH 10 LAB 1 -->
+    <section class="slide-item" data-slide-idx="11" data-slide-title="11 · Lab 1: จัดระเบียบกองไฟล์">
+      <div class="slide-head">
+        <div>
+          <div class="slide-meta-row">
+            <span class="meta-part">บทที่ 11 · Workshop ลงมือทำ</span>
+            <span class="meta-dot">•</span>
+            <span class="meta-sub">เวลาซ้อม ~15 นาที</span>
+            <span class="meta-badge">Lab 1 / 3</span>
+          </div>
+          <h2 class="slide-h2">Lab 1: จัดระเบียบ &amp; สรุปกองไฟล์ยุ่งเหยิง (Read-Only)</h2>
+          <p class="slide-italic-sub">ฝึกสั่ง AI อ่านไฟล์ปนกัน 8 ไฟล์ แล้วสร้างรายงานเร่งด่วน + ตารางเทียบราคา + คลีน CSV ซ้ำซ้อน</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="ed-card">
+          <div class="ed-card-head"><span class="step-num">1</span> ขั้นตอนการซ้อม</div>
+          <ol>
+            <li>เปิด <strong>Antigravity</strong> (หรือ <strong>Claude Code</strong>)</li>
+            <li>เปิดโฟลเดอร์ <span class="inline-path">Workshop_Practice_Kit/Lab1_Messy_Files</span></li>
+            <li>กดปุ่ม <strong>คัดลอก Prompt</strong> ด้านล่างแล้วส่งให้ AI ทำงาน</li>
+            <li>เช็กว่าไฟล์เดิมทั้ง 8 ไฟล์ยังอยู่ครบ และมี <span class="inline-path">Output_v1/</span> เพิ่มขึ้นมา</li>
+          </ol>
+        </div>
+        <div class="ed-card">
+          <div class="ed-card-head"><span class="step-num">2</span> จุดที่ต้องตรวจรับ (Judge Checklist)</div>
+          <ul>
+            <li><span class="inline-path">01_งานด่วนวันนี้_ActionItems_v1.md</span> — ดึงเดดไลน์ส่งราคาวันศุกร์ 16:00 น., นัดล้างแอร์, ส่งบิลกาแฟ</li>
+            <li><span class="inline-path">02_เทียบราคา_ผู้ขายA_vs_B_v1.md</span> — เทียบราคา ค่าส่ง เครดิตเทอม ประกันครบ</li>
+            <li><span class="inline-path">03_รายชื่อผู้เข้าอบรม_คลีนแล้ว_v1.csv</span> — ตัดชื่อซ้ำเหลือ 9 คนและจัดชื่อแผนกให้ตรงกัน</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-bar">
+          <span>Prompt สำหรับ Lab 1 (ครบสูตร R-I-O-R-V)</span>
+          <button type="button" class="prompt-copy" data-copy="lab1-prompt">คัดลอก Prompt</button>
+        </div>
+        <pre class="prompt-text" id="lab1-prompt">สวมบทเลขานุการและผู้ช่วยจัดซื้อ (Role)
+ให้อ่านไฟล์ทั้งหมด 8 ไฟล์ในโฟลเดอร์ปัจจุบันแบบ Read-Only เท่านั้น (Input — ห้ามแก้ไข เปลี่ยนชื่อ หรือลบไฟล์ต้นฉบับเดิมเด็ดขาด)
+
+แล้วสร้างโฟลเดอร์ผลลัพธ์ใหม่ชื่อ Output_v1/ พร้อมไฟล์ 3 ชิ้นนี้ (Output):
+1. 01_งานด่วนวันนี้_ActionItems_v1.md — สรุปงานที่ต้องทำเร่งด่วน แยกเป็นตาราง [งาน / ผู้รับผิดชอบ / เดดไลน์ / แหล่งอ้างอิงชื่อไฟล์]
+2. 02_เทียบราคา_ผู้ขายA_vs_B_v1.md — เทียบใบเสนอราคาผู้ขาย A กับ B ทั้งราคาต่อรายการ ยอดรวมหลัง VAT ค่าจัดส่ง วันส่งมอบ เครดิตเทอม และรับประกัน
+3. 03_รายชื่อผู้เข้าอบรม_คลีนแล้ว_v1.csv (UTF-8 BOM เปิดใน Excel ภาษาไทยไม่เพี้ยน) — ตัดรายชื่อที่ซ้ำออก และรวมชื่อแผนกที่พิมพ์ต่างกันให้เป็นมาตรฐานเดียวกัน
+
+กติกา (Rules &amp; Verify): ห้ามแต่งเดดไลน์หรือราคาเองเด็ดขาด ให้ระบุชื่อไฟล์อ้างอิงทุกข้อ และตรวจเช็กจำนวนแถวหลังคลีนก่อนสรุปส่งให้ผมตรวจครับ</pre>
+      </div>
+
+      <div class="lab-bar">
+        <label class="lab-check"><input type="checkbox" class="lab-checkbox" data-lab="lab1"> ฉันลองรัน Lab 1 และตรวจเช็กโฟลเดอร์ <code>Output_v1</code> แล้ว</label>
+        <span class="pill-sm pill-accent">Lab 1 · 15 นาที</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: CH 11 LAB 2 -->
+    <section class="slide-item" data-slide-idx="12" data-slide-title="12 · Lab 2: Plan Mode จับผิดบิล">
+      <div class="slide-head">
+        <div>
+          <div class="slide-meta-row">
+            <span class="meta-part">บทที่ 12 · Workshop พระเอก</span>
+            <span class="meta-dot">•</span>
+            <span class="meta-sub">เวลาซ้อม ~25 นาที</span>
+            <span class="meta-badge">ซ่อนจุดผิด 3 จุด</span>
+          </div>
+          <h2 class="slide-h2">Lab 2: Plan Mode + จับผิดบิลจำลอง + สร้าง Dashboard</h2>
+          <p class="slide-italic-sub">เปิด <span class="inline-path">Workshop_Practice_Kit/Lab2_Monthly_Expenses</span> (PV-001 ถึง PV-008 + รายงานโอนธนาคาร)</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="prompt-card" style="margin:0;">
+          <div class="prompt-bar">
+            <span>ขั้นที่ 1: สั่งใน Plan Mode (สแกนและวางแผนก่อน)</span>
+            <button type="button" class="prompt-copy" data-copy="lab2-plan">คัดลอก Prompt</button>
+          </div>
+          <pre class="prompt-text" id="lab2-plan">ให้เปิดโหมดวางแผน (Plan Mode) ก่อน อย่าเพิ่งสร้างไฟล์ใดๆ:
+อ่านไฟล์ expenses_ledger_nov.csv, ทุกใบเสร็จใน receipts/ และ bank_transfer_summary.txt แบบ Read-Only
+ช่วยตรวจสอบ 4 ข้อนี้แล้วสรุปแผนงานให้ผมอนุมัติก่อน:
+1. เช็กยอดก่อน VAT + VAT 7% = ยอดรวม และเทียบกับใบเสร็จตัวจริงทุกใบ
+2. เทียบยอดกับรายงานโอนเงินธนาคารทีละ PV
+3. ตรวจหาเลขที่ใบแจ้งหนี้ซ้ำ และเช็กความถูกต้องของเลขผู้เสียภาษี 13 หลัก + ชื่อผู้ซื้อ
+4. เสนอโครงสร้างรายงานสรุป + HTML Dashboard 1 หน้าที่คุณจะสร้างใน Output_v1/</pre>
+        </div>
+        <div class="prompt-card" style="margin:0;">
+          <div class="prompt-bar">
+            <span>ขั้นที่ 2: พออนุมัติแผนแล้ว สั่งสร้างไฟล์จริง</span>
+            <button type="button" class="prompt-copy" data-copy="lab2-exec">คัดลอก Prompt</button>
+          </div>
+          <pre class="prompt-text" id="lab2-exec">อนุมัติแผนครับ! ลงมือสร้างไฟล์ผลลัพธ์ลงใน Output_v1/ (ห้ามแก้ไฟล์ต้นฉบับ):
+1. Audit_Report_v1.md — สรุปยอดจ่ายจริงตามธนาคาร vs ยอดในตารางบัญชี แจกแจงจุดผิดปกติทุกจุดที่เจอพร้อมหลักฐานเทียบชัดเจน และแยก VAT ที่ขอคืนได้ vs ขอคืนไม่ได้
+2. Expense_Dashboard_v1.html — หน้า Dashboard ธีมสว่าง เปิดดู Offline ได้ 100% มีการ์ด KPI, กราฟแยกตามหมวดค่าใช้จ่าย, ตาราง PV ทุกใบพร้อมป้ายสถานะ (ผ่าน / ผิดปกติ), และกล่องแจ้งเตือนจุดที่บัญชีต้องตรวจแก้
+
+ก่อนส่งมอบ ให้ตรวจคำนวณยอดรวมทั้งหมดซ้ำอีกรอบให้ตรงกัน 100% ครับ</pre>
+        </div>
+      </div>
+
+      <div class="section-col-head">
+        <div class="col-label"><span class="dot-terra"></span> เฉลย 3 จุดผิดพลาดที่ซ่อนไว้ (ลองรัน AI ก่อน แล้วค่อยแตะเปิดเฉลย)</div>
+        <button type="button" class="btn-outline" id="btnRevealAllLab2" style="padding:5px 12px;font-size:12.5px;">เปิด/ซ่อนเฉลยทั้งหมด</button>
+      </div>
+      <div class="grid-3" id="lab2FlipGrid">
+        <button type="button" class="flip-card lab2-flip">
+          <div class="flip-q-row"><span class="flip-title">จุดผิดปกติที่ 1: บิลซ้ำ</span></div>
+          <p class="flip-sub">"PV ไหนถูกนำมาเบิกซ้ำกับเลขที่เอกสารเดิม?"</p>
+          <div class="flip-footer"><span class="flip-badge">ซ่อนคำตอบ</span><span class="flip-cta">แตะเพื่อเฉลย</span></div>
+          <div class="flip-answer"><strong>PV-004 และ PV-008:</strong> ใช้เลขเอกสารซ้ำกัน (<code>INV-2026-0812</code> ยอด 4,815.00 บาท) และในรายงานธนาคาร<strong>ไม่พบยอดโอนของ PV-008</strong></div>
+        </button>
+        <button type="button" class="flip-card lab2-flip">
+          <div class="flip-q-row"><span class="flip-title">จุดผิดปกติที่ 2: ตัวเลขไม่ตรง</span></div>
+          <p class="flip-sub">"ใบไหนที่ลงตาราง CSV ไม่ตรงกับใบเสร็จจริง?"</p>
+          <div class="flip-footer"><span class="flip-badge">ซ่อนคำตอบ</span><span class="flip-cta">แตะเพื่อตอบ</span></div>
+          <div class="flip-answer"><strong>PV-003 (พิมพ์ด่วนโปร):</strong> CSV ลงไว้ <code>12,500.00</code> บาท แต่ใบเสร็จจริงและยอดโอนธนาคารคือ <code>12,840.00</code> บาท (ผลต่าง <strong>340.00</strong> บาท)</div>
+        </button>
+        <button type="button" class="flip-card lab2-flip">
+          <div class="flip-q-row"><span class="flip-title">จุดผิดปกติที่ 3: ภาษี &amp; ชื่อบุคคล</span></div>
+          <p class="flip-sub">"ใบไหนเลขภาษีผิดและเคลม VAT ไม่ได้?"</p>
+          <div class="flip-footer"><span class="flip-badge">ซ่อนคำตอบ</span><span class="flip-cta">แตะเพื่อตอบ</span></div>
+          <div class="flip-answer"><strong>PV-006 (ร้านอาหารสวนริมน้ำ):</strong> เลขผู้เสียภาษี <code>01055612345</code> มีแค่ <strong>11 หลัก</strong> และออกชื่อผู้ซื้อเป็นบุคคลธรรมดา <code>"นายสมชาย ใจดี"</code></div>
+        </button>
+      </div>
+
+      <div class="lab-bar">
+        <label class="lab-check"><input type="checkbox" class="lab-checkbox" data-lab="lab2"> ฉันให้ AI จับผิดครบ 3 จุด และเปิดดู Dashboard ได้แล้ว</label>
+        <span class="pill-sm pill-accent">Lab 2 · 25 นาที</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: CH 12 LAB 3 & PLAYBOOK -->
+    <section class="slide-item" data-slide-idx="13" data-slide-title="13 · Lab 3: CLAUDE.md + คลัง Prompt 4 แผนก">
+      <div class="slide-head">
+        <div>
+          <div class="slide-meta-row">
+            <span class="meta-part">บทที่ 13 · กฎประจำแผนก &amp; คลัง Prompt</span>
+            <span class="meta-dot">•</span>
+            <span class="meta-sub">เวลาซ้อม ~20 นาที</span>
+            <span class="meta-badge">พร้อมใช้พรุ่งนี้</span>
+          </div>
+          <h2 class="slide-h2">Lab 3: สร้างไฟล์ CLAUDE.md &amp; คลัง Prompt 4 แผนก</h2>
+          <p class="slide-italic-sub">สกัดมาตรฐานจาก <span class="inline-path">Workshop_Practice_Kit/Lab3_Team_SOP</span> แล้วเลือกสูตรใช้งานตามแผนกคุณ</p>
+        </div>
+        <div class="slide-head-actions">
+          <button type="button" class="btn-outline" id="btnJumpPlaybookView">เปิดคลัง Prompt เต็มหน้า ↗</button>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-bar">
+          <span>Prompt สำหรับ Lab 3: ถอดไฟล์ตัวอย่าง + โน้ตหัวหน้างาน เป็น CLAUDE.md</span>
+          <button type="button" class="prompt-copy" data-copy="lab3-prompt">คัดลอก Prompt</button>
+        </div>
+        <pre class="prompt-text" id="lab3-prompt">อ่านไฟล์ตัวอย่างทั้ง 3 ไฟล์ใน Lab3_Team_SOP/ แบบ Read-Only (ตัวอย่างอีเมลตอบลูกค้า_ดี.txt, ตัวอย่างรายงานสรุปประจำสัปดาห์.md และ โน้ตหัวหน้างาน_ข้อห้ามประจำแผนก.txt)
+ช่วยสังเคราะห์แนวทาง รูปแบบภาษา โครงสร้างรายงาน และข้อห้ามทั้งหมด ออกมาเป็นไฟล์กฎมาตรฐานประจำแผนกชื่อ CLAUDE.md เก็บไว้ใน Output_v1/CLAUDE.md
+ให้เขียนแบบกระชับ อ่านง่าย แบ่งหมวด: (1) บทบาทและน้ำเสียงภาษาไทย (2) กฎความปลอดภัยไฟล์และตัวเลข (3) โครงสร้างอีเมลตอบลูกค้า (4) โครงสร้างรายงานประจำสัปดาห์ (5) สิ่งที่ต้องหยุดถามคนก่อนเสมอ</pre>
+      </div>
+
+      <div class="ed-card" style="margin-top:16px;">
+        <div class="ed-card-head"><span class="step-num">12</span> เลือกดูคลัง Prompt พร้อมใช้ (12 สูตร แยก 4 แผนก)</div>
+        <p style="margin-bottom:12px;">กดปุ่มเปิดแท็บด้านบน <strong>"คลัง Prompt (12)"</strong> หรือเลือกแผนกด้านล่างเพื่อดูและก๊อปปี้ได้ทันทีครับ</p>
+        <div class="grid-4" style="margin:8px 0 0;">
+          <button type="button" class="btn-outline" data-open-dept="accounting" style="justify-content:center;">บัญชี &amp; การเงิน (3)</button>
+          <button type="button" class="btn-outline" data-open-dept="admin" style="justify-content:center;">Admin &amp; เอกสาร (3)</button>
+          <button type="button" class="btn-outline" data-open-dept="procurement" style="justify-content:center;">จัดซื้อ &amp; ปฏิบัติการ (3)</button>
+          <button type="button" class="btn-outline" data-open-dept="sales" style="justify-content:center;">ขาย การตลาด (3)</button>
+        </div>
+      </div>
+
+      <div class="lab-bar">
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <label class="lab-check"><input type="checkbox" class="lab-checkbox" data-lab="lab3"> Lab 3: สร้างไฟล์กฎ <code>CLAUDE.md</code> สำเร็จแล้ว</label>
+          <label class="lab-check"><input type="checkbox" class="lab-checkbox" data-lab="tomorrow"> พรุ่งนี้เช้าฉันเลือก Prompt แผนกตัวเองไปลองใช้อย่างน้อย 1 งาน</label>
+        </div>
+        <button type="button" class="btn-outline" id="btnResetLabs">รีเซ็ตความคืบหน้า</button>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ==================== VIEW 2: LONG-READ HANDBOOK ==================== -->
+<section class="app-view view-handbook">
+  <div class="hb-layout">
+    <aside class="hb-toc" id="hbToc">
+      <div class="hb-part-lbl">Part 1 · ปรับ Mindset &amp; แยกชื่อ AI</div>
+      <a href="#hb-ch-1" class="hb-link active">01 · Chatbot vs AI Agent</a>
+      <a href="#hb-ch-2" class="hb-link">02 · แยกชื่อ AI: Model vs Harness</a>
+      <a href="#hb-ch-3" class="hb-link">03 · เครื่องมือเป็นแค่ Tools</a>
+      <a href="#hb-ch-4" class="hb-link">04 · กฎเหล็กความปลอดภัย 4 ข้อ</a>
+
+      <div class="hb-part-lbl">Part 2 · 4 เคสตัวอย่างจริง</div>
+      <a href="#hb-ch-5" class="hb-link">05 · เคสตัวอย่าง 1: ตรวจบิล &amp; ปิดบัญชี</a>
+      <a href="#hb-ch-6" class="hb-link">06 · เคสตัวอย่าง 2: บอท LINE &amp; เตือนสัญญา</a>
+      <a href="#hb-ch-7" class="hb-link">07 · เคสตัวอย่าง 3: เว็บหลายภาษา &amp; แดชบอร์ด</a>
+      <a href="#hb-ch-8" class="hb-link">08 · เคสตัวอย่าง 4: Second Brain องค์กร</a>
+
+      <div class="hb-part-lbl">Part 3 · วิธีสั่งงาน &amp; ระบบ</div>
+      <a href="#hb-ch-9" class="hb-link">09 · สูตร 5 ช่อง R-I-O-R-V</a>
+      <a href="#hb-ch-10" class="hb-link">10 · Workflow 4 ขั้น &amp; Rules/Skills</a>
+
+      <div class="hb-part-lbl">Part 4 · ลงมือซ้อม</div>
+      <a href="#hb-ch-11" class="hb-link">11 · Lab 1: จัดระเบียบไฟล์</a>
+      <a href="#hb-ch-12" class="hb-link">12 · Lab 2: Plan Mode จับผิดบิล</a>
+      <a href="#hb-ch-13" class="hb-link">13 · Lab 3: CLAUDE.md + Prompt</a>
+    </aside>
+
+    <div class="hb-main" id="hbContainer">
+      <!-- Populated cleanly from slides via JS so content stays single-source-of-truth -->
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 3: DEPARTMENT PROMPT PLAYBOOK (12 PROMPTS) ==================== -->
+<section class="app-view view-playbook">
+  <div class="subpage-wrap">
+    <div class="slide-head">
+      <div>
+        <div class="slide-meta-row"><span class="meta-part">คลัง Prompt พร้อมใช้ 4 แผนก</span><span class="meta-dot">•</span><span class="meta-sub">ครบสูตร 5 ช่อง (R-I-O-R-V) กดคัดลอกวางใน Antigravity / Claude Code ได้ทันที</span></div>
+        <h2 class="slide-h2">คลังคำสั่งสำเร็จรูป (12 สูตร แยกตามแผนก)</h2>
+        <p class="slide-italic-sub">เปลี่ยนข้อความในวงเล็บ <code>[ ... ]</code> ให้ตรงกับโฟลเดอร์ของคุณ แล้วกดวางทำงานจริงได้เลย</p>
+      </div>
+    </div>
+
+    <div class="seg-bar" id="deptTabBar">
+      <button type="button" class="seg-btn active" data-dept="all">ดูทุกแผนก (12)</button>
+      <button type="button" class="seg-btn" data-dept="accounting">1. บัญชี &amp; การเงิน (3)</button>
+      <button type="button" class="seg-btn" data-dept="admin">2. Admin &amp; เอกสาร (3)</button>
+      <button type="button" class="seg-btn" data-dept="procurement">3. จัดซื้อ &amp; ปฏิบัติการ (3)</button>
+      <button type="button" class="seg-btn" data-dept="sales">4. ขาย การตลาด &amp; พรีเซนต์ (3)</button>
+    </div>
+
+    <div id="playbookList">
+      <!-- Accounting -->
+      <div class="pb-item" data-dept="accounting">
+        <div class="prompt-card"><div class="prompt-bar"><span>1.1 บัญชี — สรุปกองใบเสร็จ/PDF เข้า Excel ผูกสูตร (Antigravity)</span><button type="button" class="prompt-copy" data-copy="p-acc-1">คัดลอก Prompt</button></div><pre class="prompt-text" id="p-acc-1">อ่านไฟล์บิลและสลิปทั้งหมดในโฟลเดอร์ [ชื่อโฟลเดอร์] แบบ Read-Only สร้าง Output_v1/Summary_v1.xlsx (หรือ CSV UTF-8 BOM) แยกคอลัมน์ วันที่, เลขที่เอกสาร, ผู้ขาย, เลขผู้เสียภาษี 13 หลัก, ยอดก่อน VAT, VAT 7%, ยอดสุทธิ และหมวดค่าใช้จ่าย พร้อมผูกสูตร SUM ตรวจเช็กยอดรวม ห้ามเดาตัวเลขที่ไม่ชัด ให้มาร์ก "[รอคนตรวจ]" ไว้</pre></div>
+      </div>
+      <div class="pb-item" data-dept="accounting">
+        <div class="prompt-card"><div class="prompt-bar"><span>1.2 บัญชี — เทียบรายการโอนธนาคาร vs ตารางเบิกจ่าย (Antigravity)</span><button type="button" class="prompt-copy" data-copy="p-acc-2">คัดลอก Prompt</button></div><pre class="prompt-text" id="p-acc-2">ช่วยเทียบตารางจ่ายเงิน [ไฟล์ A] กับรายงาน Statement ธนาคาร [ไฟล์ B] แบบ Read-Only แล้วสรุปรายการลง Output_v1/Reconcile_v1.md แยกเป็น 3 กลุ่ม: (1) ยอดตรงกัน (2) จ่ายแล้วแต่ไม่มีบิล/ยอดต่าง (3) บิลซ้ำหรือค้างจ่าย คำนวณผลต่างสุทธิให้เป็น 0.00 หรือระบุเหตุผลทุกบาท</pre></div>
+      </div>
+      <div class="pb-item" data-dept="accounting">
+        <div class="prompt-card"><div class="prompt-bar"><span>1.3 บัญชี — คัดกรองภาษีซื้อขอคืนได้ vs ต้องห้าม (Antigravity / Claude Code)</span><button type="button" class="prompt-copy" data-copy="p-acc-3">คัดลอก Prompt</button></div><pre class="prompt-text" id="p-acc-3">ตรวจสอบใบกำกับภาษีในโฟลเดอร์นี้แบบ Read-Only: เช็กว่ามีชื่อบริษัทครบ เลข 13 หลักครบ ไม่ใช่บิลเดือนหน้า และไม่ใช่ค่ารับรอง/ชื่อบุคคล จากนั้นสร้างตารางแยก "ขอคืนภาษีซื้อได้" กับ "ต้องห้าม/รอกลับมาตรวจ" ลง Output_v1/VAT_Check_v1.md</pre></div>
+      </div>
+
+      <!-- Admin -->
+      <div class="pb-item" data-dept="admin">
+        <div class="prompt-card"><div class="prompt-bar"><span>2.1 Admin — แปลงบันทึกประชุม + แชท เป็น Action Plan (Antigravity)</span><button type="button" class="prompt-copy" data-copy="p-adm-1">คัดลอก Prompt</button></div><pre class="prompt-text" id="p-adm-1">อ่านบันทึกการประชุมและไฟล์โน้ตในโฟลเดอร์นี้แบบ Read-Only แล้วสรุปเป็น Output_v1/Meeting_Summary_v1.md แบ่ง 3 ส่วน: (1) มติที่ประชุม (2) ตาราง Action Items [เรื่อง / ผู้รับผิดชอบ / เดดไลน์] (3) ประเด็นที่ยังไม่มีข้อสรุป ห้ามแต่งชื่อคนหรือเดดไลน์เพิ่มเอง</pre></div>
+      </div>
+      <div class="pb-item" data-dept="admin">
+        <div class="prompt-card"><div class="prompt-bar"><span>2.2 Admin — คลีนไฟล์รายชื่อ CSV ซ้ำซ้อน &amp; สะกดไม่ตรงกัน (Antigravity / Claude Code)</span><button type="button" class="prompt-copy" data-copy="p-adm-2">คัดลอก Prompt</button></div><pre class="prompt-text" id="p-adm-2">อ่านไฟล์รายชื่อ [ชื่อไฟล์.csv] แบบ Read-Only ตรวจหาแถวที่ซ้ำ จัดรูปแบบเบอร์โทร/ชื่อแผนกให้เป็นมาตรฐานเดียวกัน แล้วบันทึกไฟล์ใหม่ที่ Output_v1/Clean_List_v1.csv (UTF-8 BOM เปิดใน Excel ไม่เพี้ยน) พร้อมสรุปรายการที่ถูกตัดซ้ำให้ตรวจสอบ</pre></div>
+      </div>
+      <div class="pb-item" data-dept="admin">
+        <div class="prompt-card"><div class="prompt-bar"><span>2.3 Admin — ร่างจดหมาย/ประกาศทางการตามสไตล์บริษัท (Chatbot / Agent)</span><button type="button" class="prompt-copy" data-copy="p-adm-3">คัดลอก Prompt</button></div><pre class="prompt-text" id="p-adm-3">ร่างประกาศภายในเรื่อง [หัวข้อ] สำหรับแจ้งพนักงาน โดยใช้ข้อมูลกำหนดการนี้: [รายละเอียด] ขอภาษาสุภาพ ชัดเจน อ่านจบใน 30 วินาที แบ่งหัวข้อย่อยชัดเจน พร้อมเช็กลิสต์สิ่งที่พนักงานต้องส่งกลับและเดดไลน์</pre></div>
+      </div>
+
+      <!-- Procurement -->
+      <div class="pb-item" data-dept="procurement">
+        <div class="prompt-card"><div class="prompt-bar"><span>3.1 จัดซื้อ — เทียบใบเสนอราคาหลายเจ้าแบบครบทุกเงื่อนไข (Antigravity)</span><button type="button" class="prompt-copy" data-copy="p-pro-1">คัดลอก Prompt</button></div><pre class="prompt-text" id="p-pro-1">อ่านใบเสนอราคา PDF/ข้อความทั้งหมดในโฟลเดอร์นี้แบบ Read-Only สร้างตารางเปรียบเทียบใน Output_v1/Vendor_Compare_v1.md เทียบราคาต่อหน่วย ราคารวม VAT ค่าจัดส่ง เครดิตเทอม ระยะเวลาส่งมอบ และการรับประกัน พร้อมระบุจุดที่ข้อมูลผู้ขายเจ้าไหนขาดหายเพื่อให้โทรถามเพิ่ม</pre></div>
+      </div>
+      <div class="pb-item" data-dept="procurement">
+        <div class="prompt-card"><div class="prompt-bar"><span>3.2 จัดซื้อ — เช็กสเปก &amp; เอกสารซัพพลายเออร์ไม่ให้ตกหล่น (Antigravity)</span><button type="button" class="prompt-copy" data-copy="p-pro-2">คัดลอก Prompt</button></div><pre class="prompt-text" id="p-pro-2">เทียบไฟล์ข้อกำหนดงาน [ไฟล์สเปก] กับเอกสารที่ผู้ขายส่งมาในโฟลเดอร์ [ผู้ขาย] แบบ Read-Only สร้างตาราง Checklist ลง Output_v1/Spec_Check_v1.md ระบุทีละข้อว่า ผ่าน / ไม่ผ่าน / ขาดเอกสารแนบ โดยอ้างอิงเลขหน้าและข้อความจริงจากไฟล์เท่านั้น</pre></div>
+      </div>
+      <div class="pb-item" data-dept="procurement">
+        <div class="prompt-card"><div class="prompt-bar"><span>3.3 ปฏิบัติการ — สรุปรายการงานใกล้ครบกำหนดส่ง/ตรวจรับ (Antigravity / Claude Code)</span><button type="button" class="prompt-copy" data-copy="p-pro-3">คัดลอก Prompt</button></div><pre class="prompt-text" id="p-pro-3">อ่านตารางติดตามงาน [ไฟล์โครงการ] แบบ Read-Only โดยเทียบกับวันที่วันนี้ [ใส่วันที่] จัดอันดับงานเร่งด่วนลง Output_v1/Deadline_Alert_v1.md แบ่งกลุ่ม: เลยกำหนด / เหลือ 1-7 วัน / เหลือ 8-14 วัน / รอตรวจรับเกิน 5 วัน เพื่อส่งเตือนทีมเช้านี้</pre></div>
+      </div>
+
+      <!-- Sales -->
+      <div class="pb-item" data-dept="sales">
+        <div class="prompt-card"><div class="prompt-bar"><span>4.1 ขาย/การตลาด — แปลงไฟล์ PDF บริษัท ➔ เว็บพรีเซนต์ 1 หน้า (Antigravity)</span><button type="button" class="prompt-copy" data-copy="p-sal-1">คัดลอก Prompt</button></div><pre class="prompt-text" id="p-sal-1">อ่านไฟล์ Company Profile PDF ในโฟลเดอร์นี้แบบ Read-Only แล้วสร้างหน้าเว็บนำเสนอสินค้าแบบ Interactive 1 ไฟล์ที่ Output_v1/Company_Showcase_v1.html ธีมสว่างสะอาดตา เปิดใช้งานแบบ Offline ได้ 100% ดึงเฉพาะข้อมูลจริงจาก PDF พร้อมปุ่มติดต่อฝ่ายขาย ห้ามแต่งสเปกเพิ่มเอง</pre></div>
+      </div>
+      <div class="pb-item" data-dept="sales">
+        <div class="prompt-card"><div class="prompt-bar"><span>4.2 ขาย — สรุปความต้องการลูกค้าจากอีเมล/แชทยาวๆ (Antigravity / Chatbot)</span><button type="button" class="prompt-copy" data-copy="p-sal-2">คัดลอก Prompt</button></div><pre class="prompt-text" id="p-sal-2">อ่านไฟล์ประวัติการคุยกับลูกค้าในโฟลเดอร์นี้แบบ Read-Only สรุป Brief ส่งต่อทีมราคาและทีมเทคนิคลง Output_v1/Customer_Brief_v1.md ระบุ: สิ่งที่ลูกค้าต้องการ, งบประมาณ/เดดไลน์, เงื่อนไขพิเศษ และคำถามที่ฝ่ายขายต้องกลับไปคอนเฟิร์ม</pre></div>
+      </div>
+      <div class="pb-item" data-dept="sales">
+        <div class="prompt-card"><div class="prompt-bar"><span>4.3 ขาย — เตรียมโพยคำถาม-คำตอบลูกค้ารายสินค้า (Antigravity)</span><button type="button" class="prompt-copy" data-copy="p-sal-3">คัดลอก Prompt</button></div><pre class="prompt-text" id="p-sal-3">อ่านเอกสารสเปกสินค้าและผลทดสอบทั้งหมดในโฟลเดอร์นี้แบบ Read-Only แล้วรวบรวมเป็นคู่มือ "10 คำถามที่ลูกค้าถามบ่อย + คำตอบพร้อมหลักฐานอ้างอิง" สำหรับทีมขายมือใหม่ บันทึกลง Output_v1/Sales_FAQ_v1.md</pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 4: WORKSHOP PRACTICE KIT HUB ==================== -->
+<section class="app-view view-labs">
+  <div class="subpage-wrap">
+    <div class="slide-head">
+      <div>
+        <div class="slide-meta-row"><span class="meta-part">ชุดซ้อม Workshop Practice Kit</span><span class="meta-dot">•</span><span class="meta-sub">ไฟล์จำลองปลอดภัย 100% (รวม 22 ไฟล์)</span></div>
+        <h2 class="slide-h2">ศูนย์รวมชุดซ้อมปฏิบัติทั้ง 3 Labs</h2>
+        <p class="slide-italic-sub">เปิดโฟลเดอร์ทีละ Lab ด้วย Antigravity หรือ Claude Code แล้วกดสลับสไลด์/ดูผลลัพธ์ตรงนี้</p>
+      </div>
+      <div class="slide-head-actions">
+        <a class="btn-primary" href="Workshop_Practice_Kit.zip" download style="text-decoration:none;">ดาวน์โหลดชุดซ้อม (.zip)</a>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="ed-card">
+        <div class="ed-card-head"><span class="step-num">1</span> Lab 1: กองไฟล์ยุ่งเหยิง (15 นาที)</div>
+        <p><strong>โฟลเดอร์:</strong> <span class="inline-path">Lab1_Messy_Files/</span> (8 ไฟล์)</p>
+        <p style="margin-top:8px;">ฝึกให้ AI แยกแยะงานเร่งด่วน เทียบราคา 2 เจ้า และคลีนรายชื่อ CSV ซ้ำซ้อนลง <code>Output_v1/</code></p>
+        <button type="button" class="btn-outline" data-jump-slide="11" style="margin-top:14px;width:100%;justify-content:center;">เปิด Lab 1 &amp; ก๊อป Prompt →</button>
+      </div>
+      <div class="ed-card">
+        <div class="ed-card-head"><span class="step-num">2</span> Lab 2: Plan Mode จับผิดบิล (25 นาที)</div>
+        <p><strong>โฟลเดอร์:</strong> <span class="inline-path">Lab2_Monthly_Expenses/</span> (10 ไฟล์)</p>
+        <p style="margin-top:8px;">จำลองตรวจ 8 บิลเทียบธนาคาร พร้อมจุดผิด 3 จุดที่ซ่อนไว้ แล้วสร้าง HTML Dashboard</p>
+        <button type="button" class="btn-outline" data-jump-slide="12" style="margin-top:14px;width:100%;justify-content:center;">เปิด Lab 2 &amp; ดูเฉลย →</button>
+      </div>
+      <div class="ed-card">
+        <div class="ed-card-head"><span class="step-num">3</span> Lab 3: สร้าง CLAUDE.md (20 นาที)</div>
+        <p><strong>โฟลเดอร์:</strong> <span class="inline-path">Lab3_Team_SOP/</span> (3 ไฟล์)</p>
+        <p style="margin-top:8px;">สกัดตัวอย่างอีเมล รายงาน และข้อห้ามหัวหน้างานเป็นไฟล์กฎประจำแผนก</p>
+        <button type="button" class="btn-outline" data-jump-slide="13" style="margin-top:14px;width:100%;justify-content:center;">เปิด Lab 3 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RIGHT EDGE PRESENTER TOOLKIT & QR ==================== -->
+<div class="right-rail-stack">
+  <aside class="tool-rail" aria-label="เครื่องมือผู้สอน">
+    <button type="button" class="rail-btn" id="btnRailNotes" title="เปิด/ปิดโพยผู้สอน (N)"><svg class="ic"><use href="#ic-notes"/></svg><span>โพย (N)</span></button>
+    <button type="button" class="rail-btn" id="btnRailTimer" title="ตัวจับเวลา Workshop"><svg class="ic"><use href="#ic-timer"/></svg><span>จับเวลา</span></button>
+    <button type="button" class="rail-btn" id="btnRailLaser" title="พอยเตอร์เลเซอร์"><svg class="ic"><use href="#ic-laser"/></svg><span>เลเซอร์</span></button>
+    <button type="button" class="rail-btn" id="btnRailSpot" title="สปอตไลท์เน้นจุด"><svg class="ic"><use href="#ic-spot"/></svg><span>สปอตไลท์</span></button>
+  </aside>
+  <a class="qr-card" href="mobile.html" target="_blank" rel="noopener" title="สแกน QR เพื่อเปิดฉบับมือถือ">
+    <svg viewBox="0 0 35 35" width="76" height="76" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Code เปิดฉบับมือถือ" shape-rendering="crispEdges"><rect width="35" height="35" fill="#FFFFFF"/><g fill="#131516"><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="17" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="19" y="1" width="1" height="1"/><rect x="20" y="1" width="1" height="1"/><rect x="21" y="1" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="27" y="1" width="1" height="1"/><rect x="28" y="1" width="1" height="1"/><rect x="29" y="1" width="1" height="1"/><rect x="30" y="1" width="1" height="1"/><rect x="31" y="1" width="1" height="1"/><rect x="32" y="1" width="1" height="1"/><rect x="33" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="23" y="2" width="1" height="1"/><rect x="27" y="2" width="1" height="1"/><rect x="33" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="23" y="3" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="25" y="3" width="1" height="1"/><rect x="27" y="3" width="1" height="1"/><rect x="29" y="3" width="1" height="1"/><rect x="30" y="3" width="1" height="1"/><rect x="31" y="3" width="1" height="1"/><rect x="33" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="23" y="4" width="1" height="1"/><rect x="25" y="4" width="1" height="1"/><rect x="27" y="4" width="1" height="1"/><rect x="29" y="4" width="1" height="1"/><rect x="30" y="4" width="1" height="1"/><rect x="31" y="4" width="1" height="1"/><rect x="33" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="17" y="5" width="1" height="1"/><rect x="19" y="5" width="1" height="1"/><rect x="20" y="5" width="1" height="1"/><rect x="21" y="5" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="27" y="5" width="1" height="1"/><rect x="29" y="5" width="1" height="1"/><rect x="30" y="5" width="1" height="1"/><rect x="31" y="5" width="1" height="1"/><rect x="33" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="16" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="22" y="6" width="1" height="1"/><rect x="27" y="6" width="1" height="1"/><rect x="33" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="17" y="7" width="1" height="1"/><rect x="19" y="7" width="1" height="1"/><rect x="21" y="7" width="1" height="1"/><rect x="23" y="7" width="1" height="1"/><rect x="25" y="7" width="1" height="1"/><rect x="27" y="7" width="1" height="1"/><rect x="28" y="7" width="1" height="1"/><rect x="29" y="7" width="1" height="1"/><rect x="30" y="7" width="1" height="1"/><rect x="31" y="7" width="1" height="1"/><rect x="32" y="7" width="1" height="1"/><rect x="33" y="7" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="15" y="8" width="1" height="1"/><rect x="16" y="8" width="1" height="1"/><rect x="17" y="8" width="1" height="1"/><rect x="21" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="16" y="9" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="20" y="9" width="1" height="1"/><rect x="23" y="9" width="1" height="1"/><rect x="24" y="9" width="1" height="1"/><rect x="25" y="9" width="1" height="1"/><rect x="27" y="9" width="1" height="1"/><rect x="28" y="9" width="1" height="1"/><rect x="29" y="9" width="1" height="1"/><rect x="30" y="9" width="1" height="1"/><rect x="31" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="17" y="10" width="1" height="1"/><rect x="19" y="10" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="21" y="10" width="1" height="1"/><rect x="22" y="10" width="1" height="1"/><rect x="24" y="10" width="1" height="1"/><rect x="27" y="10" width="1" height="1"/><rect x="28" y="10" width="1" height="1"/><rect x="30" y="10" width="1" height="1"/><rect x="31" y="10" width="1" height="1"/><rect x="33" y="10" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="15" y="11" width="1" height="1"/><rect x="16" y="11" width="1" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="19" y="11" width="1" height="1"/><rect x="21" y="11" width="1" height="1"/><rect x="23" y="11" width="1" height="1"/><rect x="25" y="11" width="1" height="1"/><rect x="29" y="11" width="1" height="1"/><rect x="31" y="11" width="1" height="1"/><rect x="32" y="11" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="16" y="12" width="1" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="21" y="12" width="1" height="1"/><rect x="22" y="12" width="1" height="1"/><rect x="26" y="12" width="1" height="1"/><rect x="27" y="12" width="1" height="1"/><rect x="29" y="12" width="1" height="1"/><rect x="30" y="12" width="1" height="1"/><rect x="31" y="12" width="1" height="1"/><rect x="32" y="12" width="1" height="1"/><rect x="1" y="13" width="1" height="1"/><rect x="3" y="13" width="1" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="17" y="13" width="1" height="1"/><rect x="18" y="13" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="25" y="13" width="1" height="1"/><rect x="26" y="13" width="1" height="1"/><rect x="29" y="13" width="1" height="1"/><rect x="30" y="13" width="1" height="1"/><rect x="33" y="13" width="1" height="1"/><rect x="1" y="14" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="11" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="17" y="14" width="1" height="1"/><rect x="19" y="14" width="1" height="1"/><rect x="20" y="14" width="1" height="1"/><rect x="21" y="14" width="1" height="1"/><rect x="22" y="14" width="1" height="1"/><rect x="24" y="14" width="1" height="1"/><rect x="25" y="14" width="1" height="1"/><rect x="27" y="14" width="1" height="1"/><rect x="30" y="14" width="1" height="1"/><rect x="32" y="14" width="1" height="1"/><rect x="33" y="14" width="1" height="1"/><rect x="1" y="15" width="1" height="1"/><rect x="3" y="15" width="1" height="1"/><rect x="4" y="15" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="7" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="12" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="21" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="26" y="15" width="1" height="1"/><rect x="27" y="15" width="1" height="1"/><rect x="30" y="15" width="1" height="1"/><rect x="32" y="15" width="1" height="1"/><rect x="2" y="16" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="5" y="16" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="12" y="16" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="20" y="16" width="1" height="1"/><rect x="21" y="16" width="1" height="1"/><rect x="22" y="16" width="1" height="1"/><rect x="23" y="16" width="1" height="1"/><rect x="26" y="16" width="1" height="1"/><rect x="27" y="16" width="1" height="1"/><rect x="29" y="16" width="1" height="1"/><rect x="31" y="16" width="1" height="1"/><rect x="1" y="17" width="1" height="1"/><rect x="2" y="17" width="1" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="5" y="17" width="1" height="1"/><rect x="6" y="17" width="1" height="1"/><rect x="7" y="17" width="1" height="1"/><rect x="8" y="17" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="14" y="17" width="1" height="1"/><rect x="15" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/><rect x="18" y="17" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="26" y="17" width="1" height="1"/><rect x="28" y="17" width="1" height="1"/><rect x="29" y="17" width="1" height="1"/><rect x="33" y="17" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="6" y="18" width="1" height="1"/><rect x="9" y="18" width="1" height="1"/><rect x="10" y="18" width="1" height="1"/><rect x="11" y="18" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="13" y="18" width="1" height="1"/><rect x="17" y="18" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="22" y="18" width="1" height="1"/><rect x="23" y="18" width="1" height="1"/><rect x="24" y="18" width="1" height="1"/><rect x="27" y="18" width="1" height="1"/><rect x="28" y="18" width="1" height="1"/><rect x="30" y="18" width="1" height="1"/><rect x="31" y="18" width="1" height="1"/><rect x="33" y="18" width="1" height="1"/><rect x="3" y="19" width="1" height="1"/><rect x="4" y="19" width="1" height="1"/><rect x="5" y="19" width="1" height="1"/><rect x="7" y="19" width="1" height="1"/><rect x="8" y="19" width="1" height="1"/><rect x="10" y="19" width="1" height="1"/><rect x="11" y="19" width="1" height="1"/><rect x="12" y="19" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="16" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="19" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="25" y="19" width="1" height="1"/><rect x="28" y="19" width="1" height="1"/><rect x="29" y="19" width="1" height="1"/><rect x="31" y="19" width="1" height="1"/><rect x="32" y="19" width="1" height="1"/><rect x="2" y="20" width="1" height="1"/><rect x="3" y="20" width="1" height="1"/><rect x="5" y="20" width="1" height="1"/><rect x="10" y="20" width="1" height="1"/><rect x="11" y="20" width="1" height="1"/><rect x="14" y="20" width="1" height="1"/><rect x="16" y="20" width="1" height="1"/><rect x="20" y="20" width="1" height="1"/><rect x="21" y="20" width="1" height="1"/><rect x="22" y="20" width="1" height="1"/><rect x="26" y="20" width="1" height="1"/><rect x="27" y="20" width="1" height="1"/><rect x="28" y="20" width="1" height="1"/><rect x="29" y="20" width="1" height="1"/><rect x="30" y="20" width="1" height="1"/><rect x="31" y="20" width="1" height="1"/><rect x="33" y="20" width="1" height="1"/><rect x="3" y="21" width="1" height="1"/><rect x="4" y="21" width="1" height="1"/><rect x="5" y="21" width="1" height="1"/><rect x="7" y="21" width="1" height="1"/><rect x="9" y="21" width="1" height="1"/><rect x="12" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="18" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="25" y="21" width="1" height="1"/><rect x="26" y="21" width="1" height="1"/><rect x="28" y="21" width="1" height="1"/><rect x="29" y="21" width="1" height="1"/><rect x="30" y="21" width="1" height="1"/><rect x="32" y="21" width="1" height="1"/><rect x="33" y="21" width="1" height="1"/><rect x="1" y="22" width="1" height="1"/><rect x="5" y="22" width="1" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="10" y="22" width="1" height="1"/><rect x="14" y="22" width="1" height="1"/><rect x="17" y="22" width="1" height="1"/><rect x="19" y="22" width="1" height="1"/><rect x="20" y="22" width="1" height="1"/><rect x="22" y="22" width="1" height="1"/><rect x="24" y="22" width="1" height="1"/><rect x="27" y="22" width="1" height="1"/><rect x="28" y="22" width="1" height="1"/><rect x="30" y="22" width="1" height="1"/><rect x="33" y="22" width="1" height="1"/><rect x="1" y="23" width="1" height="1"/><rect x="3" y="23" width="1" height="1"/><rect x="4" y="23" width="1" height="1"/><rect x="5" y="23" width="1" height="1"/><rect x="7" y="23" width="1" height="1"/><rect x="8" y="23" width="1" height="1"/><rect x="9" y="23" width="1" height="1"/><rect x="11" y="23" width="1" height="1"/><rect x="13" y="23" width="1" height="1"/><rect x="14" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="16" y="23" width="1" height="1"/><rect x="19" y="23" width="1" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="25" y="23" width="1" height="1"/><rect x="26" y="23" width="1" height="1"/><rect x="27" y="23" width="1" height="1"/><rect x="30" y="23" width="1" height="1"/><rect x="32" y="23" width="1" height="1"/><rect x="1" y="24" width="1" height="1"/><rect x="4" y="24" width="1" height="1"/><rect x="11" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="19" y="24" width="1" height="1"/><rect x="21" y="24" width="1" height="1"/><rect x="22" y="24" width="1" height="1"/><rect x="25" y="24" width="1" height="1"/><rect x="27" y="24" width="1" height="1"/><rect x="28" y="24" width="1" height="1"/><rect x="29" y="24" width="1" height="1"/><rect x="30" y="24" width="1" height="1"/><rect x="31" y="24" width="1" height="1"/><rect x="33" y="24" width="1" height="1"/><rect x="1" y="25" width="1" height="1"/><rect x="6" y="25" width="1" height="1"/><rect x="7" y="25" width="1" height="1"/><rect x="12" y="25" width="1" height="1"/><rect x="14" y="25" width="1" height="1"/><rect x="18" y="25" width="1" height="1"/><rect x="19" y="25" width="1" height="1"/><rect x="23" y="25" width="1" height="1"/><rect x="25" y="25" width="1" height="1"/><rect x="26" y="25" width="1" height="1"/><rect x="27" y="25" width="1" height="1"/><rect x="28" y="25" width="1" height="1"/><rect x="29" y="25" width="1" height="1"/><rect x="32" y="25" width="1" height="1"/><rect x="33" y="25" width="1" height="1"/><rect x="9" y="26" width="1" height="1"/><rect x="12" y="26" width="1" height="1"/><rect x="13" y="26" width="1" height="1"/><rect x="14" y="26" width="1" height="1"/><rect x="15" y="26" width="1" height="1"/><rect x="17" y="26" width="1" height="1"/><rect x="18" y="26" width="1" height="1"/><rect x="19" y="26" width="1" height="1"/><rect x="20" y="26" width="1" height="1"/><rect x="21" y="26" width="1" height="1"/><rect x="24" y="26" width="1" height="1"/><rect x="25" y="26" width="1" height="1"/><rect x="29" y="26" width="1" height="1"/><rect x="31" y="26" width="1" height="1"/><rect x="33" y="26" width="1" height="1"/><rect x="1" y="27" width="1" height="1"/><rect x="2" y="27" width="1" height="1"/><rect x="3" y="27" width="1" height="1"/><rect x="4" y="27" width="1" height="1"/><rect x="5" y="27" width="1" height="1"/><rect x="6" y="27" width="1" height="1"/><rect x="7" y="27" width="1" height="1"/><rect x="10" y="27" width="1" height="1"/><rect x="12" y="27" width="1" height="1"/><rect x="14" y="27" width="1" height="1"/><rect x="15" y="27" width="1" height="1"/><rect x="16" y="27" width="1" height="1"/><rect x="17" y="27" width="1" height="1"/><rect x="21" y="27" width="1" height="1"/><rect x="22" y="27" width="1" height="1"/><rect x="24" y="27" width="1" height="1"/><rect x="25" y="27" width="1" height="1"/><rect x="27" y="27" width="1" height="1"/><rect x="29" y="27" width="1" height="1"/><rect x="31" y="27" width="1" height="1"/><rect x="1" y="28" width="1" height="1"/><rect x="7" y="28" width="1" height="1"/><rect x="9" y="28" width="1" height="1"/><rect x="10" y="28" width="1" height="1"/><rect x="12" y="28" width="1" height="1"/><rect x="13" y="28" width="1" height="1"/><rect x="17" y="28" width="1" height="1"/><rect x="19" y="28" width="1" height="1"/><rect x="21" y="28" width="1" height="1"/><rect x="22" y="28" width="1" height="1"/><rect x="23" y="28" width="1" height="1"/><rect x="24" y="28" width="1" height="1"/><rect x="25" y="28" width="1" height="1"/><rect x="29" y="28" width="1" height="1"/><rect x="30" y="28" width="1" height="1"/><rect x="31" y="28" width="1" height="1"/><rect x="33" y="28" width="1" height="1"/><rect x="1" y="29" width="1" height="1"/><rect x="3" y="29" width="1" height="1"/><rect x="4" y="29" width="1" height="1"/><rect x="5" y="29" width="1" height="1"/><rect x="7" y="29" width="1" height="1"/><rect x="9" y="29" width="1" height="1"/><rect x="13" y="29" width="1" height="1"/><rect x="14" y="29" width="1" height="1"/><rect x="15" y="29" width="1" height="1"/><rect x="16" y="29" width="1" height="1"/><rect x="18" y="29" width="1" height="1"/><rect x="23" y="29" width="1" height="1"/><rect x="25" y="29" width="1" height="1"/><rect x="26" y="29" width="1" height="1"/><rect x="27" y="29" width="1" height="1"/><rect x="28" y="29" width="1" height="1"/><rect x="29" y="29" width="1" height="1"/><rect x="30" y="29" width="1" height="1"/><rect x="1" y="30" width="1" height="1"/><rect x="3" y="30" width="1" height="1"/><rect x="4" y="30" width="1" height="1"/><rect x="5" y="30" width="1" height="1"/><rect x="7" y="30" width="1" height="1"/><rect x="9" y="30" width="1" height="1"/><rect x="10" y="30" width="1" height="1"/><rect x="11" y="30" width="1" height="1"/><rect x="13" y="30" width="1" height="1"/><rect x="14" y="30" width="1" height="1"/><rect x="18" y="30" width="1" height="1"/><rect x="19" y="30" width="1" height="1"/><rect x="20" y="30" width="1" height="1"/><rect x="21" y="30" width="1" height="1"/><rect x="24" y="30" width="1" height="1"/><rect x="25" y="30" width="1" height="1"/><rect x="26" y="30" width="1" height="1"/><rect x="29" y="30" width="1" height="1"/><rect x="31" y="30" width="1" height="1"/><rect x="32" y="30" width="1" height="1"/><rect x="33" y="30" width="1" height="1"/><rect x="1" y="31" width="1" height="1"/><rect x="3" y="31" width="1" height="1"/><rect x="4" y="31" width="1" height="1"/><rect x="5" y="31" width="1" height="1"/><rect x="7" y="31" width="1" height="1"/><rect x="9" y="31" width="1" height="1"/><rect x="10" y="31" width="1" height="1"/><rect x="11" y="31" width="1" height="1"/><rect x="13" y="31" width="1" height="1"/><rect x="14" y="31" width="1" height="1"/><rect x="15" y="31" width="1" height="1"/><rect x="16" y="31" width="1" height="1"/><rect x="17" y="31" width="1" height="1"/><rect x="18" y="31" width="1" height="1"/><rect x="21" y="31" width="1" height="1"/><rect x="23" y="31" width="1" height="1"/><rect x="25" y="31" width="1" height="1"/><rect x="27" y="31" width="1" height="1"/><rect x="28" y="31" width="1" height="1"/><rect x="30" y="31" width="1" height="1"/><rect x="31" y="31" width="1" height="1"/><rect x="1" y="32" width="1" height="1"/><rect x="7" y="32" width="1" height="1"/><rect x="12" y="32" width="1" height="1"/><rect x="13" y="32" width="1" height="1"/><rect x="14" y="32" width="1" height="1"/><rect x="15" y="32" width="1" height="1"/><rect x="16" y="32" width="1" height="1"/><rect x="17" y="32" width="1" height="1"/><rect x="19" y="32" width="1" height="1"/><rect x="20" y="32" width="1" height="1"/><rect x="22" y="32" width="1" height="1"/><rect x="23" y="32" width="1" height="1"/><rect x="24" y="32" width="1" height="1"/><rect x="26" y="32" width="1" height="1"/><rect x="27" y="32" width="1" height="1"/><rect x="29" y="32" width="1" height="1"/><rect x="30" y="32" width="1" height="1"/><rect x="31" y="32" width="1" height="1"/><rect x="1" y="33" width="1" height="1"/><rect x="2" y="33" width="1" height="1"/><rect x="3" y="33" width="1" height="1"/><rect x="4" y="33" width="1" height="1"/><rect x="5" y="33" width="1" height="1"/><rect x="6" y="33" width="1" height="1"/><rect x="7" y="33" width="1" height="1"/><rect x="9" y="33" width="1" height="1"/><rect x="11" y="33" width="1" height="1"/><rect x="12" y="33" width="1" height="1"/><rect x="13" y="33" width="1" height="1"/><rect x="15" y="33" width="1" height="1"/><rect x="16" y="33" width="1" height="1"/><rect x="18" y="33" width="1" height="1"/><rect x="23" y="33" width="1" height="1"/><rect x="24" y="33" width="1" height="1"/><rect x="25" y="33" width="1" height="1"/><rect x="26" y="33" width="1" height="1"/><rect x="27" y="33" width="1" height="1"/><rect x="28" y="33" width="1" height="1"/><rect x="32" y="33" width="1" height="1"/></g></svg>
+    <span>อ่านบนมือถือ</span>
+  </a>
+</div>
+
+<!-- Presenter Notes Floating Panel -->
+<aside class="notes-panel" id="notesPanel" aria-label="โพยผู้สอน">
+  <div class="notes-panel-head">
+    <span id="notesPanelTitle">โพยผู้สอน</span>
+    <button type="button" class="btn-util" id="btnCloseNotesPanel" style="padding:2px 8px;">ปิด (N)</button>
+  </div>
+  <div id="notesPanelBody" style="font-size:13.8px;line-height:1.6;"></div>
+</aside>
+
+<!-- Workshop Timer Popover -->
+<aside class="timer-popover" id="timerPopover" aria-label="จับเวลา Workshop">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <strong style="font-size:13px;">ตัวจับเวลา Workshop</strong>
+    <button type="button" class="btn-util" id="btnCloseTimer" style="padding:2px 8px;">✕</button>
+  </div>
+  <div class="timer-clock" id="timerDisplay">15:00</div>
+  <div class="seg-bar" style="margin:0 0 10px;justify-content:center;">
+    <button type="button" class="seg-btn timer-preset" data-min="5">5 น.</button>
+    <button type="button" class="seg-btn timer-preset" data-min="15">15 น.</button>
+    <button type="button" class="seg-btn timer-preset" data-min="20">20 น.</button>
+    <button type="button" class="seg-btn timer-preset" data-min="25">25 น.</button>
+  </div>
+  <div style="display:flex;gap:6px;">
+    <button type="button" class="btn-primary" id="btnTimerStart" style="flex:1;justify-content:center;padding:6px 10px;font-size:12.5px;">เริ่ม / พัก</button>
+    <button type="button" class="btn-outline" id="btnTimerReset" style="padding:6px 10px;font-size:12.5px;">รีเซ็ต</button>
+  </div>
+</aside>
+
+<!-- Bottom Presentation Bar -->
+<div class="slide-progress-line" id="slideProgressLine" style="width:7.7%"></div>
+<footer class="slide-dock">
+  <div class="dock-group">
+    <button type="button" class="dock-btn" id="btnSlideGrid"><svg class="ic"><use href="#ic-grid"/></svg> <span>ผังสไลด์</span></button>
+    <button type="button" class="dock-btn" id="btnFirstSlide"><span class="hide-sm">← หน้าแรก</span><span style="display:none" class="show-sm">⏮</span></button>
+  </div>
+  <div class="dock-group">
+    <button type="button" class="dock-btn" id="btnPrevSlide">← ก่อนหน้า</button>
+    <button type="button" class="dock-btn primary" id="btnNextSlide">ถัดไป →</button>
+    <span class="dock-hint mono">[ลูกศร ซ้าย/ขวา หรือ Spacebar]</span>
+  </div>
+  <div class="dock-group">
+    <button type="button" class="dock-btn hide-sm" id="btnLastSlide">หน้าสุดท้าย →</button>
+    <span class="mono" id="slideCounter" style="font-size:13px;font-weight:600;color:var(--ink-sec);">สไลด์ 01 / 14</span>
+    <button type="button" class="dock-btn" id="btnFullscreen"><svg class="ic"><use href="#ic-full"/></svg> <span class="hide-sm">เต็มจอ</span></button>
+  </div>
+</footer>
+
+<!-- MODALS: SLIDE GRID / GLOSSARY / SEARCH -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle">หน้าต่าง</h3>
+      <button type="button" class="btn-util" id="btnCloseModal">ปิด (Esc)</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div id="laserDot"></div>
+<div id="spotlightOverlay"></div>
+<div class="toast" id="toast">คัดลอก Prompt เรียบร้อยแล้ว ✓</div>
+
+<script>
+(function() {
+  const STORAGE_THEME = 'aiscope_theme_v2';
+  const STORAGE_LABS = 'aiscope_labs_v2';
+  const body = document.body;
+  const htmlEl = document.documentElement;
+  const slides = Array.from(document.querySelectorAll('.slide-item'));
+  const totalSlides = slides.length;
+  let currentSlide = 0;
+
+  // Build Handbook view cleanly from curriculum slides (slides 1..12)
+  const hbContainer = document.getElementById('hbContainer');
+  slides.slice(1).forEach((s, idx) => {
+    const sec = document.createElement('section');
+    sec.className = 'hb-section';
+    sec.id = 'hb-ch-' + (idx + 1);
+    const clone = s.cloneNode(true);
+    clone.querySelectorAll('[data-jump-handbook]').forEach(btn => btn.remove());
+    sec.innerHTML = clone.innerHTML;
+    hbContainer.appendChild(sec);
+  });
+
+  // Speaker notes dictionary (for every slide 0..12)
+  const SPEAKER_NOTES = [
+    "<strong>หน้าปก (2 นาที):</strong> เกริ่นเป้าหมายคลาส: วันนี้ทุกคนจะได้เข้าใจภาพใหญ่ว่าทำไม AI Agent ถึงเปลี่ยนงานออฟฟิศได้จริง และได้ลองซ้อมกับไฟล์จำลองของจริง 3 ด่าน",
+    "<strong>บทที่ 1 (10 นาที):</strong> ถามในห้องว่าใครเคยต้องก๊อปข้อความจาก ChatGPT ไปจัดลง Excel เองบ้าง — นั่นคือเหตุผลที่ต้องรู้จัก AI Agent (มีมือจับไฟล์จริง) ลองกดการ์ด Flip 3 ใบโชว์บนจอ",
+    "<strong>บทที่ 2 Model vs Harness (8 นาที):</strong> เปรียบเทียบง่ายๆ ว่า <strong>Model = เครื่องยนต์ / สมอง</strong> (เช่น Flash, Pro, Neon, Argon, Sonnet, Opus) ส่วน <strong>Harness = ตัวรถ / โปรแกรมที่ติดมือ</strong> (เช่น Claude Chat, Claude Cowork, Claude Code, Gemini Tasks, Antigravity) — เลยเข้าใจทันทีว่าทำไมเปิด Antigravity แล้วเลือกเปลี่ยนสมองระหว่าง Flash กับ Neon/Argon หรือ Claude ได้ในที่เดียว",
+    "<strong>บทที่ 3 (10 นาที):</strong> ย้ำว่าเราเน้น <strong>Antigravity</strong> เป็นตัวหลักและใช้ <strong>Claude Code</strong> ควบคู่กันได้เพราะทำงานบนโฟลเดอร์เดียวกัน ลองกดปุ่มกรองตาราง 6 งานให้เห็นความต่างชัดๆ",
+    "<strong>บทที่ 3 (10 นาที):</strong> ย้ำกฎเหล็กไฟล์ต้นฉบับ Read-Only และ Zero-Hallucination (ไม่ชัวร์ห้ามเดา ให้ถามคน) เป็นเกราะป้องกันก่อนปล่อย AI ลุยไฟล์",
+    "<strong>เคสตัวอย่าง 1 ระบบตรวจบิลและปิดบัญชี (12 นาที):</strong> เล่าให้เห็นภาพว่างานตรวจเอกสารจำนวนมากที่มีทั้งรูปถ่ายและใบแจ้งหนี้ สามารถจัดระบบเทียบสลิปธนาคารให้จบที่ผลต่าง 0.00 บาทได้ โดยเชื่อมต่อไปยัง Lab 2 ที่ผู้เรียนจะได้ซ้อมจริง",
+    "<strong>เคสตัวอย่าง 2 บอท LINE &amp; ระบบเตือนสัญญา (10 นาที):</strong> ชี้ให้เห็นว่าคนทำงานหน้างานไม่ต้องรอคนเปิดคอมในออฟฟิศ และระบบแจ้งเตือน 07:00 น. ช่วยป้องกันการลืมเดดไลน์และค่าปรับสัญญาได้จริง",
+    "<strong>Case 3 เว็บ & แดชบอร์ด (8 นาที):</strong> ยกตัวอย่างไฟล์ Presentation ที่กำลังฉายอยู่บนจอนี้ว่าเป็นผลลัพธ์จากแนวทางเดียวกัน + การแปลง Company Profile PDF เป็นเว็บหลายภาษา",
+    "<strong>Case 4 Second Brain (8 นาที):</strong> ถามในห้องว่าถ้าคนเก่งที่สุดในแผนกลาพักร้อน ใครรู้วิธีแก้งาน? นี่คือเหตุผลที่ต้องสร้างคลังความรู้องค์กร",
+    "<strong>บทที่ 8 สูตร 5 ช่อง (10 นาที):</strong> ให้ผู้เรียนจำ 5 คำ: เป็นใคร (Role) · อ่านไหน (Input) · เซฟไหน (Output) · ห้ามอะไร (Rules) · เช็กอะไร (Verify)",
+    "<strong>บทที่ 9 Workflow 4 ขั้น (10 นาที):</strong> สอนนิสัยเปิด Plan Mode ก่อนลงมือทำเสมอ และชี้บันไดต่อยอดจาก Prompt -> CLAUDE.md -> Skill",
+    "<strong>Lab 1 (15 นาที):</strong> เดินดูรอบห้องให้เปิดถูกโฟลเดอร์ Lab1_Messy_Files และตรวจเช็กว่าไฟล์ต้นฉบับ 8 ไฟล์ไม่หาย มีโฟลเดอร์ Output_v1 งอกขึ้นมา",
+    "<strong>Lab 2 (25 นาที):</strong> ไฮไลต์ของคลาส! ให้ทุกคนลองรัน Plan Mode ก่อน ถามห้องเรียนว่า AI ของใครเจอกี่จุด แล้วค่อยกดเปิด Flip Card เฉลยทีละจุดบนจอ",
+    "<strong>Lab 3 & Playbook (20 นาที):</strong> ปิดท้ายด้วยการสร้างไฟล์กฎประจำแผนก CLAUDE.md และพาเลือกคลัง Prompt แผนกตัวเองกลับไปใช้จริงพรุ่งนี้เช้า"
+  ];
+
+  // Beginner AI Glossary (16 terms)
+  const GLOSSARY = [
+    { t: "Model (โมเดล)", d: "ตัวสมองหรือเครื่องยนต์ของ AI (เช่น Gemini Flash / Neon / Argon หรือ Claude Sonnet / Opus) คิดเก่งต่างกันตามความยากของงาน" },
+    { t: "Harness (ฮาร์เนส)", d: "ตัวโปรแกรมรอบนอกที่ใส่สิทธิ์และ 'มือ' ให้สมอง AI (เช่น Antigravity, Claude Code, Claude Cowork) ทำให้ AI จับไฟล์และทำงานจริงได้" },
+    { t: "Claude Chat vs Cowork vs Code", d: "สามโปรแกรมในตระกูลเดียวกัน: Chat (แชทหน้าเว็บ), Cowork/Desktop (ช่วยงานเอกสารบนเครื่อง), Code (Agent เต็มตัวเปิดโฟลเดอร์แก้ไฟล์)" },
+    { t: "Gemini Chat / Tasks / Neon / Argon", d: "Gemini Chat (แชทเว็บ), Tasks (ตั้งเวลาทำงานอัตโนมัติ), ส่วน Flash / Pro / Neon / Argon คือชื่อรุ่นสมองตั้งแต่รุ่นไวถึงรุ่นคิดวิเคราะห์ระดับเรือธง" },
+    { t: "AI Chatbot", d: "AI แบบหน้าต่างแชท (เช่น ChatGPT / Gemini หน้าเว็บ) เก่งตอบคำถามและเกลาภาษา แต่ไม่มีมือเปิดโฟลเดอร์หรือแก้ไฟล์ในเครื่องเราตรงๆ" },
+    { t: "AI Agent", d: "AI ที่มี 'มือ' (เช่น Antigravity และ Claude Code) เปิดอ่านไฟล์หลายร้อยไฟล์ในเครื่อง เขียน Excel/Word/HTML และตรวจทานตัวเองได้" },
+    { t: "Antigravity", d: "โปรแกรม AI Agent หลักที่ใช้ในคอร์สนี้ เด่นเรื่องหน้าตาอ่านง่าย เห็นภาพรวมไฟล์ พรีวิวเอกสาร/รูปภาพ และสั่งผู้ช่วยหลายคนพร้อมกัน" },
+    { t: "Claude Code", d: "เครื่องมือ AI Agent คู่หูที่ทำงานไวมากเรื่องจัดการไฟล์ รันคำสั่งเช็กตัวเลข และอ่านกฎประจำโฟลเดอร์ (CLAUDE.md) อัตโนมัติ" },
+    { t: "Prompt", d: "คำสั่งภาษาไทยที่เราพิมพ์บอก AI ยิ่งสั่งครบ 5 ช่อง (Role-Input-Output-Rules-Verify) งานยิ่งเป๊ะ" },
+    { t: "Plan Mode", d: "โหมด 'วางแผนก่อนลงมือ' สั่งให้ AI สแกนไฟล์และเขียนแผนส่งให้เราอนุมัติก่อน ยังไม่แก้หรือสร้างไฟล์จริง" },
+    { t: "Read-Only", d: "การกำหนดให้ไฟล์ต้นฉบับเป็น 'อ่านได้อย่างเดียว ห้ามแก้ ห้ามลบ' เพื่อความปลอดภัย 100%" },
+    { t: "Zero-Hallucination", d: "กฎเหล็กห้าม AI เดาหรือแต่งข้อมูลเอง หากอ่านบิลไม่ออกหรือไม่มีข้อมูลในไฟล์ ต้องหยุดถามคนก่อน" },
+    { t: "Human-as-a-Judge", d: "บทบาทของเราในฐานะ 'ผู้ตรวจรับงานปลายทาง' ปล่อยให้ AI ทำและตรวจเลขมาก่อน แล้วเราตรวจหลักฐานก่อนอนุมัติ" },
+    { t: "CLAUDE.md / Rules", d: "ไฟล์บันทึกกติกาประจำแผนกวางไว้ในโฟลเดอร์ เพื่อให้ AI จำสไตล์บริษัทและข้อห้ามได้ทุกครั้งที่เปิดงาน" },
+    { t: "Skill", d: "คู่มืองานประจำแบบสำเร็จรูปที่รวมขั้นตอน+สคริปต์ตรวจ+หน้าตาผลลัพธ์ไว้ในชุดเดียว สำหรับงานซ้ำรายเดือน" },
+    { t: "Second Brain", d: "คลังสมองกลางขององค์กรที่รวบรวมสเปก คู่มือ และวิธีแก้ปัญหาเป็นไฟล์ Markdown ให้ AI ค้นมาตอบแทนคน" }
+  ];
+
+  // Toast helper
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2100);
+  }
+
+  // Theme cycling (Light -> Cream -> Dark)
+  const themes = ['light', 'cream', 'dark'];
+  const themeNames = { light: 'สว่าง', cream: 'ครีม', dark: 'มืด' };
+  function applyTheme(t) {
+    htmlEl.classList.remove('light', 'cream', 'dark');
+    htmlEl.classList.add(t);
+    document.getElementById('themeLabel').textContent = themeNames[t] || 'สว่าง';
+    try { localStorage.setItem(STORAGE_THEME, t); } catch (_) {}
+  }
+  try {
+    const savedT = localStorage.getItem(STORAGE_THEME);
+    if (themes.includes(savedT)) applyTheme(savedT);
+  } catch (_) {}
+  document.getElementById('btnCycleTheme').addEventListener('click', () => {
+    const cur = themes.find(t => htmlEl.classList.contains(t)) || 'light';
+    applyTheme(themes[(themes.indexOf(cur) + 1) % themes.length]);
+  });
+
+  // View Switching (slides / handbook / playbook / labs)
+  function setView(viewName) {
+    body.setAttribute('data-view', viewName);
+    document.querySelectorAll('.view-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.viewTarget === viewName);
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  document.querySelectorAll('.view-tab').forEach(btn => {
+    btn.addEventListener('click', () => setView(btn.dataset.viewTarget));
+  });
+  document.getElementById('brandHome').addEventListener('click', () => { setView('slides'); goSlide(0); });
+  document.getElementById('btnLabChip').addEventListener('click', () => setView('labs'));
+  document.getElementById('btnGoHandbook').addEventListener('click', () => setView('handbook'));
+  document.getElementById('btnGoPlaybook').addEventListener('click', () => setView('playbook'));
+  document.getElementById('btnJumpPlaybookView').addEventListener('click', () => setView('playbook'));
+
+  // Department Playbook Filtering
+  function filterDept(dept) {
+    document.querySelectorAll('#deptTabBar .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.dept === dept));
+    document.querySelectorAll('#playbookList .pb-item').forEach(item => {
+      item.style.display = (dept === 'all' || item.dataset.dept === dept) ? 'block' : 'none';
+    });
+  }
+  document.querySelectorAll('#deptTabBar .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => filterDept(btn.dataset.dept));
+  });
+  document.querySelectorAll('[data-open-dept]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterDept(btn.dataset.openDept);
+      setView('playbook');
+    });
+  });
+
+  // Slide Navigation
+  function goSlide(idx) {
+    currentSlide = Math.max(0, Math.min(totalSlides - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+    const numStr = String(currentSlide + 1).padStart(2, '0');
+    document.getElementById('slideCounter').textContent = `สไลด์ ${numStr} / ${totalSlides}`;
+    document.getElementById('slideProgressLine').style.width = (((currentSlide + 1) / totalSlides) * 100).toFixed(1) + '%';
+    document.getElementById('btnPrevSlide').disabled = currentSlide === 0;
+    document.getElementById('btnNextSlide').disabled = currentSlide === totalSlides - 1;
+    // Sync presenter notes
+    document.getElementById('notesPanelTitle').textContent = 'โพยผู้สอน — ' + (slides[currentSlide].dataset.slideTitle || '');
+    document.getElementById('notesPanelBody').innerHTML = SPEAKER_NOTES[currentSlide] || '';
+    if (body.getAttribute('data-view') === 'slides') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }
+  document.getElementById('btnPrevSlide').addEventListener('click', () => goSlide(currentSlide - 1));
+  document.getElementById('btnNextSlide').addEventListener('click', () => goSlide(currentSlide + 1));
+  document.getElementById('btnNextFromCover').addEventListener('click', () => goSlide(1));
+  document.getElementById('btnFirstSlide').addEventListener('click', () => goSlide(0));
+  document.getElementById('btnLastSlide').addEventListener('click', () => goSlide(totalSlides - 1));
+
+  document.querySelectorAll('[data-jump-slide]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setView('slides');
+      goSlide(parseInt(btn.dataset.jumpSlide, 10) || 0);
+    });
+  });
+  document.addEventListener('click', (e) => {
+    const jumpHb = e.target.closest('[data-jump-handbook]');
+    if (jumpHb) {
+      setView('handbook');
+      const target = document.querySelector(jumpHb.dataset.jumpHandbook);
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 60);
+    }
+  });
+
+  // Fullscreen & Print
+  function toggleFull() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  }
+  document.getElementById('btnStartFull').addEventListener('click', () => { toggleFull(); goSlide(1); });
+  document.getElementById('btnFullscreen').addEventListener('click', toggleFull);
+  document.getElementById('btnPrintDoc').addEventListener('click', () => window.print());
+
+  // Presenter Toolkit: Notes / Timer / Laser / Spotlight
+  const notesPanel = document.getElementById('notesPanel');
+  const railNotes = document.getElementById('btnRailNotes');
+  function toggleNotes() {
+    const on = notesPanel.classList.toggle('open');
+    railNotes.classList.toggle('active', on);
+  }
+  railNotes.addEventListener('click', toggleNotes);
+  document.getElementById('btnCloseNotesPanel').addEventListener('click', toggleNotes);
+
+  // Timer
+  const timerPop = document.getElementById('timerPopover');
+  const railTimer = document.getElementById('btnRailTimer');
+  const timerDisplay = document.getElementById('timerDisplay');
+  let timerSecs = 15 * 60;
+  let timerInterval = null;
+  function renderTimer() {
+    const m = String(Math.floor(timerSecs / 60)).padStart(2, '0');
+    const s = String(timerSecs % 60).padStart(2, '0');
+    timerDisplay.textContent = `${m}:${s}`;
+  }
+  railTimer.addEventListener('click', () => {
+    const on = timerPop.classList.toggle('open');
+    railTimer.classList.toggle('active', on);
+  });
+  document.getElementById('btnCloseTimer').addEventListener('click', () => {
+    timerPop.classList.remove('open');
+    railTimer.classList.remove('active');
+  });
+  document.querySelectorAll('.timer-preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      clearInterval(timerInterval); timerInterval = null;
+      timerSecs = parseInt(btn.dataset.min, 10) * 60;
+      renderTimer();
+    });
+  });
+  document.getElementById('btnTimerStart').addEventListener('click', () => {
+    if (timerInterval) {
+      clearInterval(timerInterval); timerInterval = null;
+    } else {
+      timerInterval = setInterval(() => {
+        if (timerSecs > 0) { timerSecs--; renderTimer(); }
+        else { clearInterval(timerInterval); timerInterval = null; showToast('หมดเวลา Workshop แล้วครับ!'); }
+      }, 1000);
+    }
+  });
+  document.getElementById('btnTimerReset').addEventListener('click', () => {
+    clearInterval(timerInterval); timerInterval = null; timerSecs = 15 * 60; renderTimer();
+  });
+
+  // Laser & Spotlight
+  const railLaser = document.getElementById('btnRailLaser');
+  const railSpot = document.getElementById('btnRailSpot');
+  const laserDot = document.getElementById('laserDot');
+  railLaser.addEventListener('click', () => {
+    const on = body.classList.toggle('laser-on');
+    railLaser.classList.toggle('active', on);
+  });
+  railSpot.addEventListener('click', () => {
+    const on = body.classList.toggle('spotlight-on');
+    railSpot.classList.toggle('active', on);
+  });
+  document.addEventListener('mousemove', (e) => {
+    if (body.classList.contains('laser-on')) {
+      laserDot.style.left = e.clientX + 'px';
+      laserDot.style.top = e.clientY + 'px';
+    }
+    if (body.classList.contains('spotlight-on')) {
+      document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+      document.documentElement.style.setProperty('--my', e.clientY + 'px');
+    }
+  });
+
+  // Modals (Slide Grid / Glossary / Search)
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+  function openModal(title, htmlContent) {
+    modalTitle.textContent = title;
+    modalBody.innerHTML = htmlContent;
+    modalBackdrop.classList.add('open');
+  }
+  function closeModal() { modalBackdrop.classList.remove('open'); }
+  document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+  modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal(); });
+
+  function openSlideGridModal() {
+    const tiles = slides.map((s, i) => `
+      <button type="button" class="grid-tile ${i === currentSlide ? 'current' : ''}" data-pick-slide="${i}">
+        <div class="mono" style="font-size:11.5px;color:var(--accent);font-weight:600;margin-bottom:4px;">สไลด์ ${String(i+1).padStart(2,'0')}</div>
+        <div style="font-size:13.5px;font-weight:500;line-height:1.4;">${s.dataset.slideTitle || ''}</div>
+      </button>`).join('');
+    openModal('ผังสไลด์ทั้งหมด (14 หน้า)', `<div class="slide-grid">${tiles}</div>`);
+    modalBody.querySelectorAll('[data-pick-slide]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        goSlide(parseInt(btn.dataset.pickSlide, 10));
+        closeModal();
+      });
+    });
+  }
+  document.getElementById('btnSlideGrid').addEventListener('click', openSlideGridModal);
+
+  document.getElementById('btnOpenGlossary').addEventListener('click', () => {
+    const rows = GLOSSARY.map(g => `
+      <div class="ed-card" style="padding:13px 16px;">
+        <div style="font-weight:600;color:var(--accent);margin-bottom:4px;">${g.t}</div>
+        <div style="font-size:14px;color:var(--ink-sec);">${g.d}</div>
+      </div>`).join('');
+    openModal('อภิธานศัพท์ AI ฉบับคนเริ่มจากศูนย์ (16 คำ)', `<div class="grid-2" style="margin:0;">${rows}</div>`);
+  });
+
+  document.getElementById('btnOpenSearch').addEventListener('click', () => {
+    openModal('ค้นหาบทเรียน ศัพท์ และ Prompt', `
+      <input type="search" id="searchInputBox" placeholder="พิมพ์คำค้น เช่น บัญชี, Plan Mode, Read-Only, LINE..." style="width:100%;padding:10px 14px;border:1px solid var(--border-strong);border-radius:8px;font-family:var(--font-sans);font-size:14.5px;background:var(--bg);color:var(--ink);margin-bottom:14px;">
+      <div id="searchResultsArea" style="display:flex;flex-direction:column;gap:8px;"></div>
+    `);
+    const inp = document.getElementById('searchInputBox');
+    const out = document.getElementById('searchResultsArea');
+    function runSearch() {
+      const q = inp.value.trim().toLowerCase();
+      const hits = [];
+      slides.forEach((s, i) => {
+        const txt = s.textContent.replace(/\s+/g, ' ');
+        if (!q || txt.toLowerCase().includes(q)) {
+          hits.push({ label: s.dataset.slideTitle, type: 'บทเรียน/สไลด์', idx: i });
+        }
+      });
+      GLOSSARY.forEach(g => {
+        if (q && (g.t + g.d).toLowerCase().includes(q)) {
+          hits.push({ label: g.t + ' — ' + g.d, type: 'คำศัพท์', idx: null });
+        }
+      });
+      out.innerHTML = hits.length ? hits.slice(0, 12).map(h => `
+        <button type="button" class="grid-tile" ${h.idx !== null ? `data-search-slide="${h.idx}"` : ''}>
+          <span class="pill-sm pill-accent" style="margin-right:8px;">${h.type}</span>
+          <span style="font-size:13.5px;">${h.label}</span>
+        </button>`).join('') : '<div style="color:var(--muted);padding:10px;">ไม่พบหัวข้อที่ตรงกับคำค้น</div>';
+      out.querySelectorAll('[data-search-slide]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setView('slides');
+          goSlide(parseInt(btn.dataset.searchSlide, 10));
+          closeModal();
+        });
+      });
+    }
+    inp.addEventListener('input', runSearch);
+    runSearch();
+    setTimeout(() => inp.focus(), 50);
+  });
+
+  // Delegate Flip Cards, Tool Matrix Filter, Lab 2 Reveal All, Copy Prompt, Checkboxes (works in both Slide & Handbook clone)
+  document.addEventListener('click', (e) => {
+    const flip = e.target.closest('.flip-card');
+    if (flip) {
+      flip.classList.toggle('flipped');
+      return;
+    }
+
+    const filterBtn = e.target.closest('#toolFilterBar .seg-btn');
+    if (filterBtn) {
+      const wrap = filterBtn.closest('section, .slide-item, .hb-section');
+      const f = filterBtn.dataset.filter;
+      wrap.querySelectorAll('#toolFilterBar .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+      wrap.querySelectorAll('#toolMatrixTable tbody tr').forEach(tr => {
+        tr.style.display = (f === 'all' || tr.dataset.tool === f) ? '' : 'none';
+      });
+      return;
+    }
+
+    const taxBtn = e.target.closest('#taxFilterBar .seg-btn');
+    if (taxBtn) {
+      const wrap = taxBtn.closest('section, .slide-item, .hb-section');
+      const f = taxBtn.dataset.tax;
+      wrap.querySelectorAll('#taxFilterBar .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.tax === f));
+      wrap.querySelectorAll('#taxTable tbody tr').forEach(tr => {
+        tr.style.display = (f === 'all' || tr.dataset.tax === f) ? '' : 'none';
+      });
+      return;
+    }
+
+    const revealBtn = e.target.closest('#btnRevealAllLab2');
+    if (revealBtn) {
+      const wrap = revealBtn.closest('section, .slide-item, .hb-section');
+      const cards = Array.from(wrap.querySelectorAll('.lab2-flip'));
+      const anyClosed = cards.some(c => !c.classList.contains('flipped'));
+      cards.forEach(c => c.classList.toggle('flipped', anyClosed));
+      return;
+    }
+
+    const copyBtn = e.target.closest('.prompt-copy');
+    if (copyBtn) {
+      const card = copyBtn.closest('.prompt-card');
+      const pre = card ? card.querySelector('.prompt-text') : null;
+      if (!pre) return;
+      const text = pre.textContent.trim();
+      const finishCopy = () => {
+        const old = copyBtn.textContent;
+        copyBtn.textContent = 'คัดลอกแล้ว ✓';
+        copyBtn.classList.add('copied');
+        showToast('คัดลอก Prompt เรียบร้อยแล้ว ✓');
+        setTimeout(() => { copyBtn.textContent = old; copyBtn.classList.remove('copied'); }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(finishCopy).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+          finishCopy();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        finishCopy();
+      }
+      return;
+    }
+
+    if (e.target.closest('#btnResetLabs')) {
+      document.querySelectorAll('.lab-checkbox').forEach(cb => cb.checked = false);
+      syncLabs(null);
+      showToast('รีเซ็ตความคืบหน้า Workshop แล้ว');
+    }
+  });
+
+  // Lab Checkboxes synced across Slide + Handbook views
+  function syncLabs(changedName, isChecked) {
+    if (changedName !== null) {
+      document.querySelectorAll(`.lab-checkbox[data-lab="${changedName}"]`).forEach(cb => { cb.checked = isChecked; });
+    }
+    const state = {};
+    ['lab1', 'lab2', 'lab3', 'tomorrow'].forEach(k => {
+      const el = document.querySelector(`.lab-checkbox[data-lab="${k}"]`);
+      state[k] = el ? el.checked : false;
+    });
+    const done = ['lab1', 'lab2', 'lab3'].filter(k => state[k]).length;
+    document.getElementById('labBadgeCount').textContent = String(done);
+    try { localStorage.setItem(STORAGE_LABS, JSON.stringify(state)); } catch (_) {}
+  }
+
+  try {
+    const savedL = JSON.parse(localStorage.getItem(STORAGE_LABS) || '{}');
+    Object.keys(savedL).forEach(k => {
+      if (savedL[k]) syncLabs(k, true);
+    });
+  } catch (_) {}
+
+  document.addEventListener('change', (e) => {
+    if (e.target.classList && e.target.classList.contains('lab-checkbox')) {
+      syncLabs(e.target.dataset.lab, e.target.checked);
+    }
+  });
+
+  // Handbook TOC Scroll Spy
+  const hbLinks = Array.from(document.querySelectorAll('.hb-link'));
+  const hbSecs = Array.from(document.querySelectorAll('.hb-section'));
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      if (body.getAttribute('data-view') !== 'handbook') return;
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          const id = en.target.id;
+          hbLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    hbSecs.forEach(s => obs.observe(s));
+  }
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') {
+      if (e.key === 'Escape') closeModal();
+      return;
+    }
+    if (e.key === 'Escape') {
+      closeModal();
+      notesPanel.classList.remove('open'); railNotes.classList.remove('active');
+      timerPop.classList.remove('open'); railTimer.classList.remove('active');
+      body.classList.remove('laser-on', 'spotlight-on');
+      railLaser.classList.remove('active'); railSpot.classList.remove('active');
+      return;
+    }
+    if (modalBackdrop.classList.contains('open')) return;
+    const k = e.key.toLowerCase();
+    if (k === 't') { document.getElementById('btnCycleTheme').click(); }
+    else if (k === 'n') { toggleNotes(); }
+    else if (k === 'g') { openSlideGridModal(); }
+    else if (k === 'f') { toggleFull(); }
+    else if (body.getAttribute('data-view') === 'slides') {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        goSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goSlide(currentSlide - 1);
+      }
+    }
+  });
+
+  goSlide(0);
+})();
+</script>
+</body>
+</html>
